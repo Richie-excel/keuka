@@ -113,11 +113,12 @@ export const router = createBrowserRouter([
       { path: "/session-expired", element: <SessionExpiredPage /> },
       {
         element: <DashboardLayout />,
-        // Light enough for tables and figures; the glass shows it through.
+        // Dark enough for the frosted cards to stand out; every text sits on glass.
         handle: {
-          backdrop: "beans",
+          backdrop: "podOpen",
+          backdropImage: "blur-md",
           backdropOverlay:
-            "bg-linear-to-br from-paper/85 via-paper/75 to-cocoa-100/80 dark:from-cocoa-900/90 dark:via-cocoa-900/85 dark:to-cocoa-900/90",
+            "bg-linear-to-br from-cocoa-900/55 via-cocoa-900/40 to-cocoa-900/60 dark:from-cocoa-900/85 dark:via-cocoa-900/80 dark:to-cocoa-900/90",
         } satisfies BackdropHandle,
         children: [
           {

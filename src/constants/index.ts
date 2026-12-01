@@ -1,5 +1,5 @@
 import { PermissionKey } from "@/enums";
-// export const PASSWORD_REGEX = "^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s]).{8,}$"
+
 export const PASSWORD_REGEX = new RegExp("^(?=.*[A-Z])(?=.*[^A-Za-z0-9\\s]).{8,}$");
 export interface PasswordRule {
   key: "minLength" | "uppercase" | "special";

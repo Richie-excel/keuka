@@ -153,8 +153,8 @@
 
 /*
  ---break---
- * Dark mode — filled in for completeness with the CLI's scaffold, but NOT
- * currently wired up anywhere in the app (no toggle exists yet).
+ * Dark mode — switched on by the navbar's theme toggle (next-themes puts the
+ * `dark` class on <html>; see main.tsx).
  */
 .dark {
   --background: #1c130c;
@@ -288,14 +288,19 @@ html::-webkit-scrollbar {
  * dialogs and menus open in portals outside this wrapper and stay solid.
  */
 .glass-app {
-  --card: rgb(255 255 255 / 0.72);
-  --sidebar: rgb(255 255 255 / 0.62);
+  --card: rgb(255 255 255 / 0.8);
+  --sidebar: rgb(255 255 255 / 0.74);
 }
 .dark .glass-app {
   --card: rgb(42 28 19 / 0.72);
   --sidebar: rgb(42 28 19 / 0.62);
 }
 .glass-app [data-slot="card"],
+.glass-app [data-slot="page-header"],
 .glass-app [data-sidebar="sidebar"] {
-  backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+.glass-app [data-slot="card"],
+.glass-app [data-slot="page-header"] {
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.35);
 }

@@ -13,11 +13,14 @@ import { cn } from "@/lib/utils";
 export function PageBackdrop({
   src,
   overlayClassName = "bg-cocoa-900/75",
+  imageClassName,
   priority = false,
   className,
 }: {
   src: string;
   overlayClassName?: string;
+  /** Extra classes on the photo itself, e.g. a stronger blur for a small one. */
+  imageClassName?: string;
   /** Load it first (the page's main picture); others load lazily. */
   priority?: boolean;
   className?: string;
@@ -34,7 +37,7 @@ export function PageBackdrop({
           initial={{ scale: 1.15, opacity: 0 }}
           animate={{ scale: 1.06, opacity: 1 }}
           transition={{ scale: { duration: 14, ease: "easeOut" }, opacity: { duration: 0.8 } }}
-          className="size-full object-cover blur-[2px] saturate-[1.1]"
+          className={cn("size-full object-cover blur-[2px] saturate-[1.1]", imageClassName)}
         />
       </MotionConfig>
       <div className={cn("absolute inset-0", overlayClassName)} />

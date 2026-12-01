@@ -43,6 +43,10 @@
     "expenses": "Expenses",
     "retention": "Data retention",
     "menu": "Menu",
-    "language": "Language"
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Same as device"
   }
 }

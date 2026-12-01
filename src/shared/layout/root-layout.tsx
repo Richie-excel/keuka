@@ -2,6 +2,7 @@ import { Outlet, useMatches } from "react-router-dom";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { Navbar } from "@/shared/layout/navbar";
 import { LanguageSwitcher } from "@/shared/layout/language-switcher";
+import { ThemeToggle } from "@/shared/layout/theme-toggle";
 import { SearchPalette } from "@/shared/layout/search-palette";
 import { UserMenu } from "@/shared/layout/user-menu";
 import { useSessionExpiryRedirect } from "@/features/identity/use-session-expiry-redirect";
@@ -18,6 +19,8 @@ export interface BackdropHandle {
   backdrop?: keyof typeof BACKDROPS;
   /** Classes darkening the photo, so the page's text stays readable. */
   backdropOverlay?: string;
+  /** Classes on the photo itself, e.g. a stronger blur for a small one. */
+  backdropImage?: string;
 }
 
 export function RootLayout() {
@@ -35,6 +38,7 @@ export function RootLayout() {
         className="z-40 shrink-0 border-b border-cocoa-100 px-5 py-8 mb-2 sm:px-8"
         actions={
           <>
+            <ThemeToggle />
             <LanguageSwitcher />
             {user && (
               <>
@@ -52,6 +56,7 @@ export function RootLayout() {
             src={BACKDROPS[page.backdrop]}
             priority
             overlayClassName={page.backdropOverlay}
+            imageClassName={page.backdropImage}
           />
         )}
         <div className="h-full min-h-0 overflow-y-auto overscroll-none pb-5 pt-2 hide-scrollbar md:pb-8 md:pt-0">
