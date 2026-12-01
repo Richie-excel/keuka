@@ -113,6 +113,12 @@ export const router = createBrowserRouter([
       { path: "/session-expired", element: <SessionExpiredPage /> },
       {
         element: <DashboardLayout />,
+        // Light enough for tables and figures; the glass shows it through.
+        handle: {
+          backdrop: "beans",
+          backdropOverlay:
+            "bg-linear-to-br from-paper/85 via-paper/75 to-cocoa-100/80 dark:from-cocoa-900/90 dark:via-cocoa-900/85 dark:to-cocoa-900/90",
+        } satisfies BackdropHandle,
         children: [
           {
             path: "/auth/change-password",

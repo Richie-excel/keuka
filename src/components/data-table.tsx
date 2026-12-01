@@ -49,7 +49,7 @@ export function DataTable<T>({ columns, rows, rowKey, emptyTitle, emptyDescripti
             {rowActions && <TableHead className="w-12 px-2 py-3 text-right">{actionsLabel}</TableHead>}
           </TableRow>
         </TableHeader>
-        <TableBody className="bg-white">
+        <TableBody className="bg-white/70 dark:bg-transparent">
           {rows.map((row) => (
             <TableRow key={rowKey(row)}   
               onClick={onRowClick ? () => onRowClick(row) : undefined}

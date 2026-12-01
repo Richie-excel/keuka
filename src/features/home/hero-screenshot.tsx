@@ -49,8 +49,6 @@ export function HeroScreenshot() {
           loading="eager"
           decoding="async"
           onError={() => setFailed(true)}
-          // Taller than the capture itself (≈2.8:1): cropped from the top-left,
-          // so the sidebar and the first figures stay in view.
           className="block aspect-2/1 w-full object-cover object-top-left"
         />
       </div>

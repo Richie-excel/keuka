@@ -281,3 +281,21 @@ html::-webkit-scrollbar {
     box-shadow: 0 0 22px 5px color-mix(in oklab, var(--primary) 45%, transparent);
   }
 }
+
+/*
+ * The signed-in app (DashboardLayout): frosted glass over the page photo.
+ * Cards and the sidebar become translucent and blur what is behind them;
+ * dialogs and menus open in portals outside this wrapper and stay solid.
+ */
+.glass-app {
+  --card: rgb(255 255 255 / 0.72);
+  --sidebar: rgb(255 255 255 / 0.62);
+}
+.dark .glass-app {
+  --card: rgb(42 28 19 / 0.72);
+  --sidebar: rgb(42 28 19 / 0.62);
+}
+.glass-app [data-slot="card"],
+.glass-app [data-sidebar="sidebar"] {
+  backdrop-filter: blur(16px) saturate(1.2);
+}

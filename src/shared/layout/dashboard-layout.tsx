@@ -6,7 +6,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 export function DashboardLayout() {
   return (
     <ProtectedRoute>
-      <SidebarProvider>
+      <SidebarProvider className="glass-app">
         <AppShell>
           <Outlet />
         </AppShell>

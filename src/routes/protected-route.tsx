@@ -27,7 +27,9 @@ export function ProtectedRoute({
   if (isLoading) {
     return (
       <div
-        className="flex min-h-[50vh] items-center justify-center bg-paper"
+        // The visible page height minus the top bar: centred on screen,
+        // whether the whole layout or one page inside it is loading.
+        className="flex min-h-[calc(100dvh-8rem)] w-full items-center justify-center"
         aria-live="polite"
       >
         <Loader className="w-16 h-16" />
