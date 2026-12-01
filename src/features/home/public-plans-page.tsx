@@ -99,7 +99,7 @@ export function PublicPlansPage() {
     .sort((a, b) => a.displayOrder - b.displayOrder || a.priceAmount - b.priceAmount);
 
   return (
-    <div className="min-h-full text-white">
+    <div className="min-h-full text-white" data-fixed-colors>
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
         <Link to="/" className="flex items-center gap-2 font-semibold">
           <img src={APP_ICON_URL} alt="" className="size-8 rounded-lg" />

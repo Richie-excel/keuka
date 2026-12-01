@@ -71,7 +71,7 @@ export function PrintProvider({ children }: { children: ReactNode }) {
     <PrintContext.Provider value={value}>
       {children}
       {/* Hidden on screen; the ONLY thing visible when printing (see index.css). */}
-      <div id="print-root" aria-hidden="true">
+      <div id="print-root" aria-hidden="true" data-fixed-colors>
         {documentNode}
       </div>
     </PrintContext.Provider>

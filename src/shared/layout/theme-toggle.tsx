@@ -33,7 +33,7 @@ export function ThemeToggle() {
           className={cn(
             'min-h-8 min-w-9 rounded-xl px-2 py-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
             theme === value
-              ? 'bg-card text-card-foreground shadow-sm'
+              ? 'bg-card text-card-foreground shadow-sm dark:bg-white/20'
               : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
           )}
         >

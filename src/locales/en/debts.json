@@ -1,0 +1,79 @@
+{
+  "debts": {
+    "title": "Debts",
+    "description": "Money the company lent to farmers and other partners, and what they still owe.",
+    "emptyTitle": "No loans yet",
+    "emptyDescription": "Loans made from a partner's account appear here.",
+    "summary": {
+      "outstanding": "Still owed to the company",
+      "partnersInDebt": "Partners who owe money"
+    },
+    "columns": {
+      "partner": "Partner",
+      "lentAt": "Lent on",
+      "amount": "Lent",
+      "repaid": "Repaid",
+      "outstanding": "Still owed",
+      "dueDate": "Due",
+      "status": "Status"
+    },
+    "status": {
+      "OPEN": "Owed",
+      "PARTIALLY_REPAID": "Partly repaid",
+      "REPAID": "Repaid"
+    },
+    "lend": {
+      "action": "Lend money",
+      "title": "Lend money to {{name}}",
+      "description": "The cash leaves the open till. The partner owes it until it is repaid in cash or by the cocoa they sell.",
+      "amount": "Amount lent",
+      "amountPlaceholder": "e.g. 50000",
+      "dueDate": "To repay by",
+      "dueDateHint": "Optional: the date the partner promised.",
+      "notes": "Notes",
+      "notesPlaceholder": "e.g. School fees, before the harvest",
+      "submit": "Lend from the till"
+    },
+    "repay": {
+      "action": "Record repayment",
+      "title": "Record a repayment",
+      "description": "{{name}} still owes {{amount}} on this loan.",
+      "amount": "Amount repaid",
+      "amountHint": "Still owed: {{amount}}.",
+      "tooMuch": "More than what is still owed.",
+      "submit": "Record repayment"
+    },
+    "details": {
+      "title": "Loan to {{name}}",
+      "description": "Lent {{date}} by {{name}}",
+      "repayments": "Repayments",
+      "noRepayments": "Nothing repaid yet.",
+      "openPurchase": "Open the purchase"
+    },
+    "account": {
+      "title": "Partner account",
+      "back": "Back to partners",
+      "open": "Financial position",
+      "loans": "Loans",
+      "loansHint": "A farmer's cocoa repays their loans first, oldest first; only the rest is paid to them. Cash repayments go into the till."
+    },
+    "finance": {
+      "owesCompany": "Owes the company",
+      "owesCompanyHint_one": "{{count}} loan still open",
+      "owesCompanyHint_other": "{{count}} loans still open",
+      "owesCompanyBuyerHint_one": "Prefinance: {{count}} advance open",
+      "owesCompanyBuyerHint_other": "Prefinance: {{count}} advances open",
+      "companyOwes": "Company owes them",
+      "companyOwesHint": "Cocoa bought, not yet paid",
+      "net": "Balance",
+      "netCompanyOwes": "In their favour: the company owes them",
+      "netPartnerOwes": "In the company's favour: they owe it",
+      "netEven": "Nothing owed either way",
+      "cocoaSold": "Cocoa sold to the company",
+      "cocoaSoldHint_one": "{{count}} purchase · {{weight}} · last {{date}}",
+      "cocoaSoldHint_other": "{{count}} purchases · {{weight}} · last {{date}}",
+      "loans": "Lent in total",
+      "loansHint": "Repaid {{repaid}}, of which {{byCocoa}} by cocoa"
+    }
+  }
+}

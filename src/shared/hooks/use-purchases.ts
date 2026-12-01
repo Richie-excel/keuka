@@ -51,6 +51,7 @@ export function useCreatePurchase() {
       // A buyer's purchase repays their prefinance and records offset payments;
       // every purchase also receives stock.
       queryClient.invalidateQueries({ queryKey: qk.prefinances.all });
+      queryClient.invalidateQueries({ queryKey: qk.debts.all });
       queryClient.invalidateQueries({ queryKey: qk.payments.all });
       queryClient.invalidateQueries({ queryKey: qk.inventory.all });
       // "Paid now" in cash comes out of the till.
@@ -122,6 +123,7 @@ export function useDeletePayment() {
       queryClient.invalidateQueries({ queryKey: qk.cashSessions.all });
       // What the company owes a buyer counts their unpaid purchases.
       queryClient.invalidateQueries({ queryKey: qk.prefinances.all });
+      queryClient.invalidateQueries({ queryKey: qk.debts.all });
     },
     meta: { success: "toast.payments.voided" },
   });
@@ -148,6 +150,7 @@ export function usePayPurchase() {
       queryClient.invalidateQueries({ queryKey: qk.cashSessions.all });
       // What the company owes a buyer counts their unpaid purchases.
       queryClient.invalidateQueries({ queryKey: qk.prefinances.all });
+      queryClient.invalidateQueries({ queryKey: qk.debts.all });
     },
     meta: { success: "toast.payments.recorded" },
   });

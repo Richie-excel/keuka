@@ -117,6 +117,17 @@ export const qk = {
     buyerBalance: (buyerId: string) => [...qk.prefinances.all, "balance", buyerId] as const,
   },
 
+  debts: {
+    get all() {
+      return scoped("debts");
+    },
+    lists: () => [...qk.debts.all, "list"] as const,
+    list: (input?: object) => listKey(qk.debts.lists(), input),
+    detail: (id: string) => [...qk.debts.all, "detail", id] as const,
+    summary: () => [...qk.debts.all, "summary"] as const,
+    partnerFinance: (partnerId: string) => [...qk.debts.all, "partner-finance", partnerId] as const,
+  },
+
   deliveries: {
     get all() {
       return scoped("deliveries");

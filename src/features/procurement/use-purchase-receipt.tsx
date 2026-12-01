@@ -6,7 +6,7 @@ import { formatReceiptNo, type ReceiptSettlement } from "@/components/documents/
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useCompanyIdentity } from "@/shared/hooks/use-company-identity";
 import { formatDateTime } from "@/lib/utils";
-import { PaymentMethod, PaymentStatus, PermissionKey } from "@/enums";
+import { PaymentMethod, PaymentStatus, PermissionKey, OFFSET_PAYMENT_METHODS } from "@/enums";
 import type { PartnerResponse, PurchaseResponse } from "@/interfaces";
 
 /**
@@ -34,10 +34,12 @@ export function usePurchaseReceiptPrinter() {
         (payment) => payment.status !== PaymentStatus.VOIDED,
       );
       const offsets = payments.filter((p) => p.method === PaymentMethod.PREFINANCE_OFFSET);
-      const paid = payments.filter((p) => p.method !== PaymentMethod.PREFINANCE_OFFSET);
+      const debtOffsets = payments.filter((p) => p.method === PaymentMethod.DEBT_OFFSET);
+      const paid = payments.filter((p) => !OFFSET_PAYMENT_METHODS.includes(p.method));
       const settled = payments.reduce((sum, p) => sum + p.amount, 0);
       return {
         prefinanceRepaid: offsets.reduce((sum, p) => sum + p.amount, 0),
+        debtRepaid: debtOffsets.reduce((sum, p) => sum + p.amount, 0),
         payments: paid.map((p) => ({
           methodLabel: t(`payments.methods.${p.method}`, p.method),
           amount: p.amount,

@@ -107,26 +107,28 @@
  * palette automatically instead of shadcn's own gray defaults.
  */
 :root {
+  /* All ordinary text: black in light mode, white in dark (see the end of this file). */
+  --text: #000000;
   --background: var(--color-paper);
-  --foreground: var(--color-ink);
+  --foreground: var(--text);
 
   --card: #ffffff;
-  --card-foreground: var(--color-ink);
+  --card-foreground: var(--text);
 
   --popover: #ffffff;
-  --popover-foreground: var(--color-ink);
+  --popover-foreground: var(--text);
 
   --primary: var(--color-cocoa-700);
   --primary-foreground: #ffffff;
 
   --secondary: var(--color-cocoa-100);
-  --secondary-foreground: var(--color-cocoa-900);
+  --secondary-foreground: var(--text);
 
   --muted: var(--color-cocoa-50);
-  --muted-foreground: var(--color-cocoa-500);
+  --muted-foreground: var(--text);
 
   --accent: var(--color-cocoa-50);
-  --accent-foreground: var(--color-cocoa-900);
+  --accent-foreground: var(--text);
 
   --destructive: #ff0000;
   --border: var(--color-cocoa-100);
@@ -142,11 +144,11 @@
   --radius: 0.75rem;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: var(--color-ink);
+  --sidebar-foreground: var(--text);
   --sidebar-primary: var(--color-cocoa-700);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--color-cocoa-50);
-  --sidebar-accent-foreground: var(--color-cocoa-900);
+  --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--color-cocoa-100);
   --sidebar-ring: var(--color-cocoa-500);
 }
@@ -157,26 +159,28 @@
  * `dark` class on <html>; see main.tsx).
  */
 .dark {
+  /* All ordinary text: black in light mode, white in dark (see the end of this file). */
+  --text: #ffffff;
   --background: #1c130c;
-  --foreground: var(--color-paper);
+  --foreground: var(--text);
 
   --card: #2a1c13;
-  --card-foreground: var(--color-paper);
+  --card-foreground: var(--text);
 
   --popover: #2a1c13;
-  --popover-foreground: var(--color-paper);
+  --popover-foreground: var(--text);
 
   --primary: var(--color-cocoa-300);
   --primary-foreground: var(--color-cocoa-900);
 
   --secondary: #3a2a1e;
-  --secondary-foreground: var(--color-paper);
+  --secondary-foreground: var(--text);
 
   --muted: #33241a;
-  --muted-foreground: #b79c86;
+  --muted-foreground: var(--text);
 
   --accent: #3a2a1e;
-  --accent-foreground: var(--color-paper);
+  --accent-foreground: var(--text);
 
   --destructive: #ff0000;
   --border: color-mix(in oklab, white 10%, transparent);
@@ -190,11 +194,11 @@
   --chart-5: var(--color-cocoa-500);
 
   --sidebar: #201510;
-  --sidebar-foreground: var(--color-paper);
+  --sidebar-foreground: var(--text);
   --sidebar-primary: var(--color-cocoa-300);
   --sidebar-primary-foreground: var(--color-cocoa-900);
   --sidebar-accent: #33241a;
-  --sidebar-accent-foreground: var(--color-paper);
+  --sidebar-accent-foreground: var(--text);
   --sidebar-border: color-mix(in oklab, white 10%, transparent);
   --sidebar-ring: var(--color-cocoa-300);
 }
@@ -303,4 +307,36 @@ html::-webkit-scrollbar {
 .glass-app [data-slot="card"],
 .glass-app [data-slot="page-header"] {
   box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+/*
+ * Text has two colours: black in light mode, white in dark mode (--text).
+ * The theme tokens above already follow it; this also catches the brand
+ * text colours written straight into components (text-cocoa-500…).
+ * Light panels hard-coded white or cream turn into cards in dark mode, so
+ * white text never lands on white. Areas with their own fixed design (the
+ * home and offers pages over their photos, printed documents) opt out with
+ * `data-fixed-colors`. Coloured status text (red errors, badges) and button
+ * text keep their colours.
+ */
+:where(:not([data-fixed-colors], [data-fixed-colors] *)):is(
+    [class*="text-cocoa-"],
+    [class*="text-stone-"],
+    [class*="text-slate-"],
+    [class*="text-gray-"]
+  ) {
+  color: var(--text) !important;
+}
+.dark :where(:not([data-fixed-colors], [data-fixed-colors] *)):is(
+    [class~="bg-white"],
+    [class~="bg-white/60"],
+    [class~="bg-white/70"],
+    [class~="bg-white/80"],
+    [class~="bg-white/90"],
+    [class~="bg-white/95"],
+    [class~="bg-paper"],
+    [class~="bg-cocoa-50"],
+    [class~="bg-cocoa-100"]
+  ) {
+  background-color: var(--card) !important;
 }

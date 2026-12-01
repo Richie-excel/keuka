@@ -200,7 +200,7 @@ function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="pb-10">
+      <div className="pb-10" data-fixed-colors>
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-8">
           {/* ── Hero ─────────────────────────────────────────────── */}
           <section

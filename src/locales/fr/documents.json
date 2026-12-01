@@ -42,7 +42,8 @@
       "dayTotalHeading": "Total du jour",
       "time": "Heure",
       "price": "Prix",
-      "amount": "Montant"
+      "amount": "Montant",
+      "debtRepaid": "Remboursé sur le prêt"
     },
     "payslip": {
       "title": "Fiche de paie",

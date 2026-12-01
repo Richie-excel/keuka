@@ -90,6 +90,10 @@
     "retention": {
       "kept": "Record kept: it will not be deleted.",
       "deleted": "Record deleted for good."
+    },
+    "debts": {
+      "lent": "Loan recorded: the cash left the till.",
+      "repaid": "Repayment recorded."
     }
   }
 }

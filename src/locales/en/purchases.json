@@ -85,8 +85,11 @@
       "deliveries_one": "Delivery",
       "deliveries_other": "Deliveries ({{count}})",
       "deliveriesHint": "Same-day deliveries by this partner are added to one purchase. The weights and amount above are the day's totals.",
-      "noDeliveries": "No deliveries"
+      "noDeliveries": "No deliveries",
+      "openLoans": "Open their loans"
     },
-    "datePlaceholder": "Select date"
+    "datePlaceholder": "Select date",
+    "debtRepaid": "Repays their loan",
+    "debtRepaidNote": "This farmer owes {{amount}} in loans: the purchase repays them first, and only the rest is paid."
   }
 }

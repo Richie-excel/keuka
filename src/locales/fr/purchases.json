@@ -85,8 +85,11 @@
       "deliveries_one": "Livraison",
       "deliveries_other": "Livraisons ({{count}})",
       "deliveriesHint": "Les livraisons du même jour par ce partenaire sont regroupées en un seul achat. Les poids et le montant ci-dessus sont les totaux du jour.",
-      "noDeliveries": "Aucune livraison"
+      "noDeliveries": "Aucune livraison",
+      "openLoans": "Voir ses prêts"
     },
-    "datePlaceholder": "Choisir une date"
+    "datePlaceholder": "Choisir une date",
+    "debtRepaid": "Rembourse son prêt",
+    "debtRepaidNote": "Ce producteur doit {{amount}} en prêts : l’achat les rembourse d’abord, seul le reste est payé."
   }
 }

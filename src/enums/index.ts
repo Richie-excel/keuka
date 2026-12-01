@@ -83,6 +83,11 @@ export enum PermissionKey {
   PREFINANCE_SETTLE = 'PREFINANCE_SETTLE',
   PREFINANCE_DELETE = 'PREFINANCE_DELETE',
 
+  /** Money lent to partners: see it, lend it (the boss), record a repayment. */
+  DEBT_READ = 'DEBT_READ',
+  DEBT_CREATE = 'DEBT_CREATE',
+  DEBT_UPDATE = 'DEBT_UPDATE',
+
   INVENTORY_READ = 'INVENTORY_READ',
   INVENTORY_CREATE = 'INVENTORY_CREATE',
   INVENTORY_UPDATE = 'INVENTORY_UPDATE',
@@ -207,11 +212,22 @@ export enum PaymentMethod {
    * by the server when the purchase is created; never chosen by a user.
    */
   PREFINANCE_OFFSET = 'PREFINANCE_OFFSET',
+  /**
+   * Part of a farmer's purchase kept back to repay money the company lent
+   * them (a partner debt). Recorded by the server; never chosen by a user.
+   */
+  DEBT_OFFSET = 'DEBT_OFFSET',
 }
+
+/** Recorded by the server when a purchase repays something; never typed in. */
+export const OFFSET_PAYMENT_METHODS: readonly PaymentMethod[] = [
+  PaymentMethod.PREFINANCE_OFFSET,
+  PaymentMethod.DEBT_OFFSET,
+];
 
 /** The methods a user may pick when recording a payment by hand. */
 export const MANUAL_PAYMENT_METHODS = Object.values(PaymentMethod).filter(
-  (method) => method !== PaymentMethod.PREFINANCE_OFFSET,
+  (method) => !OFFSET_PAYMENT_METHODS.includes(method),
 );
 
 /** `procurement.domain.PaymentStatus` */
@@ -252,6 +268,17 @@ export enum PrefinanceStatus {
   PARTIALLY_SETTLED = 'PARTIALLY_SETTLED',
   SETTLED = 'SETTLED',
   COMPANY_OWES_BUYER = 'COMPANY_OWES_BUYER',
+}
+
+/* ------------------------------------------------------------------ *
+ * Partner debts
+ * ------------------------------------------------------------------ */
+
+/** `debt.domain.DebtStatus` */
+export enum DebtStatus {
+  OPEN = 'OPEN',
+  PARTIALLY_REPAID = 'PARTIALLY_REPAID',
+  REPAID = 'REPAID',
 }
 
 /* ------------------------------------------------------------------ *

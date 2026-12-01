@@ -25,7 +25,7 @@ import {
 import { formatDateTime, formatMoney } from "@/lib/utils";
 import { formatReceiptNo } from "@/components/documents/types";
 import { Link } from "react-router-dom";
-import { PaymentMethod, PermissionKey } from "@/enums";
+import { PermissionKey, OFFSET_PAYMENT_METHODS } from "@/enums";
 import type {
   CreatePaymentRequest,
   PaymentResponse,
@@ -208,9 +208,9 @@ export function PaymentPage() {
                     canDelete={
                       hasPermission(PermissionKey.PAYMENT_DELETE) &&
                       payment.status !== "VOIDED" &&
-                      // An offset is the buyer's prefinance being repaid; deleting it
-                      // alone would leave the advance and the payable disagreeing.
-                      payment.method !== PaymentMethod.PREFINANCE_OFFSET
+                      // An offset repays a prefinance or a loan; deleting it alone
+                      // would leave that and the payable disagreeing.
+                      !OFFSET_PAYMENT_METHODS.includes(payment.method)
                     }
                     onDelete={() => {
                       setDeleteError(undefined);

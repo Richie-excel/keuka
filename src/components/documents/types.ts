@@ -31,6 +31,8 @@ export interface ReceiptPayment {
 export interface ReceiptSettlement {
   /** Part of the total that repaid the buyer's prefinance (no cash). */
   prefinanceRepaid: number;
+  /** Part of the total kept back to repay money lent to the farmer (no cash). */
+  debtRepaid: number;
   /** Money actually handed over, cash or otherwise. */
   payments: ReceiptPayment[];
   /** Still owed to the seller. */

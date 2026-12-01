@@ -24,6 +24,7 @@ import {
   CreditCard,
   LayoutGrid,
   Hourglass,
+  HandCoins,
 } from "lucide-react";
 import {
   ALL_PARTNERS_SECTION,
@@ -130,6 +131,13 @@ export const NAV_GROUPS: NavGroup[] = [
         path: "/finance/payments",
         icon: WalletCards,
         permissions: [PermissionKey.PAYMENT_READ],
+        enterpriseOnly: true,
+      },
+      {
+        labelKey: "nav.debts",
+        path: "/finance/debts",
+        icon: HandCoins,
+        permissions: [PermissionKey.DEBT_READ],
         enterpriseOnly: true,
       },
       {

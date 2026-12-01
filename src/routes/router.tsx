@@ -1,5 +1,7 @@
 import { BASE_PATH } from "@/constants";
 import type { BackdropHandle } from "@/shared/layout/root-layout";
+import { PartnerAccountPage } from "@/features/debts/partner-account-page";
+import { DebtsPage } from "@/features/debts/debts-page";
 import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { RootLayout } from "@/shared/layout/root-layout";
@@ -115,7 +117,7 @@ export const router = createBrowserRouter([
         element: <DashboardLayout />,
         // Dark enough for the frosted cards to stand out; every text sits on glass.
         handle: {
-          backdrop: "podOpen",
+          backdrop: "farm",
           backdropImage: "blur-md",
           backdropOverlay:
             "bg-linear-to-br from-cocoa-900/55 via-cocoa-900/40 to-cocoa-900/60 dark:from-cocoa-900/85 dark:via-cocoa-900/80 dark:to-cocoa-900/90",
@@ -179,6 +181,10 @@ export const router = createBrowserRouter([
             element: forEnterprise([PermissionKey.EXPENSE_READ], <ExpensesPage />),
           },
           {
+            path: "/finance/debts",
+            element: forEnterprise([PermissionKey.DEBT_READ], <DebtsPage />),
+          },
+          {
             path: "/finance/new-payment",
             element: <Navigate to="/finance/payments" replace />,
           },
@@ -223,17 +229,16 @@ export const router = createBrowserRouter([
               <PrefinanceDetailsPage />,
             ),
           },
+          {
+            // Any partner's account: financial position and loans.
+            path: `${PARTNERS_ROOT}/:id/account`,
+            element: forEnterprise([PermissionKey.PARTNER_READ], <PartnerAccountPage />),
+          },
           // Legacy URLs, kept so existing links and bookmarks still work.
           { path: "/buyers", element: <LegacyBuyersRedirect /> },
           { path: "/buyers/:id", element: <LegacyBuyerRedirect /> },
           { path: "/buyers/:buyerId/prefinance/:prefinanceId", element: <LegacyPrefinanceRedirect /> },
-          // {
-          //   path: "/contracts",
-          //   element: forEnterprise(
-          //     [PermissionKey.CONTRACT_READ],
-          //     <ContractsPage />,
-          //   ),
-          // },
+        
           {
             path: "/pricing",
             element: forEnterprise(

@@ -23,7 +23,8 @@
       "BANK_TRANSFER": "Virement bancaire",
       "MOBILE_MONEY": "Mobile Money",
       "OTHER": "Autre",
-      "PREFINANCE_OFFSET": "Compensation préfinancement"
+      "PREFINANCE_OFFSET": "Compensation préfinancement",
+      "DEBT_OFFSET": "Remboursement de prêt"
     },
     "status": {
       "RECORDED": "Enregistré",
@@ -98,7 +99,11 @@
       "EXPENSE": "Dépense",
       "PREFINANCE_DISBURSEMENT": "Décaissement de préfinancement",
       "SALARY_PAYOUT": "Paiement de salaire",
-      "OTHER": "Autre"
+      "OTHER": "Autre",
+      "DEBT_LOAN": "Prêt à un partenaire",
+      "DEBT_REPAYMENT": "Remboursement de prêt",
+      "PURCHASE_PAYMENT_VOID": "Paiement annulé restitué",
+      "EXPENSE_CANCELLED": "Dépense annulée restituée"
     },
     "details": {
       "title": "Caisse de {{name}}",

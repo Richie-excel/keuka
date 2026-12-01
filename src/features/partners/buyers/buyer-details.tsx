@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Banknote, PlusCircle, Printer } from "lucide-react";
 import { DataTable, type Column } from "@/components/data-table";
@@ -34,7 +34,7 @@ import { useDocumentPrinter } from "@/components/documents/print-context";
 import { usePrintPrompt } from "@/components/documents/use-print-prompt";
 import { useCompanyIdentity } from "@/shared/hooks/use-company-identity";
 import { toPrefinanceReceiptData } from "./prefinance-receipt-data";
-import { prefinanceDetailsPath } from "../partner-types";
+import { partnerAccountPath, prefinanceDetailsPath } from "../partner-types";
 import { useState } from "react";
 
 export function BuyerDetailsPage() {
@@ -166,12 +166,19 @@ export function BuyerDetailsPage() {
             title={buyer?.name ?? t("buyers.title")}
             description={buyer?.phone}
             action={
-              canCreatePrefinance ? (
-                <Button onClick={() => setCreateOpen(true)}>
-                  <PlusCircle />
-                  {t("buyers.addPrefinance")}
-                </Button>
-              ) : undefined
+              <div className="flex flex-wrap gap-2">
+                {id && (
+                  <Button asChild variant="outline">
+                    <Link to={partnerAccountPath(id)}>{t("debts.account.open")}</Link>
+                  </Button>
+                )}
+                {canCreatePrefinance && (
+                  <Button onClick={() => setCreateOpen(true)}>
+                    <PlusCircle />
+                    {t("buyers.addPrefinance")}
+                  </Button>
+                )}
+              </div>
             }
           />
           {balance.data && (

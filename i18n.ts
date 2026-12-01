@@ -15,6 +15,7 @@ import enHome from '@/locales/en/home.json'
 import enLogistics from '@/locales/en/logistics.json'
 import enPricing from '@/locales/en/pricing.json'
 import enPayroll from '@/locales/en/payroll.json'
+import enDebts from '@/locales/en/debts.json'
 import enPersonnel from '@/locales/en/personnel.json'
 import enReporting from '@/locales/en/reporting.json'
 import enSettings from '@/locales/en/settings.json'
@@ -46,6 +47,7 @@ import frHome from '@/locales/fr/home.json'
 import frLogistics from '@/locales/fr/logistics.json'
 import frPricing from '@/locales/fr/pricing.json'
 import frPayroll from '@/locales/fr/payroll.json'
+import frDebts from '@/locales/fr/debts.json'
 import frPersonnel from '@/locales/fr/personnel.json'
 import frReporting from '@/locales/fr/reporting.json'
 import frSettings from '@/locales/fr/settings.json'
@@ -67,7 +69,7 @@ import frRetention from '@/locales/fr/retention.json'
 const en = {
   ...enCommon, ...enNav, ...enAuth, ...enDashboard, ...enPurchases, ...enFinance,
   ...enInventory, ...enBuyers, ...enPartners, ...enHome, ...enLogistics, ...enPricing,
-  ...enPayroll, ...enPersonnel, ...enReporting, ...enSettings, ...enUsers, ...enAudit, ...enStatus,
+  ...enPayroll, ...enDebts, ...enPersonnel, ...enReporting, ...enSettings, ...enUsers, ...enAudit, ...enStatus,
   ...enShared, ...enValidation, ...enAnalysis, ...enSynchronization, ...enToast, ...enEnterprises, ...enSubscription,
   ...enPlans, ...enDocuments, ...enErrors, ...enRetention,
 }
@@ -75,7 +77,7 @@ const en = {
 const fr = {
   ...frCommon, ...frNav, ...frAuth, ...frDashboard, ...frPurchases, ...frFinance,
   ...frInventory, ...frBuyers, ...frPartners, ...frHome, ...frLogistics, ...frPricing,
-  ...frPayroll, ...frPersonnel, ...frReporting, ...frSettings, ...frUsers, ...frAudit, ...frStatus,
+  ...frPayroll, ...frDebts, ...frPersonnel, ...frReporting, ...frSettings, ...frUsers, ...frAudit, ...frStatus,
   ...frShared, ...frValidation, ...frAnalysis, ...frSynchronization, ...frToast, ...frEnterprises, ...frSubscription,
   ...frPlans, ...frDocuments, ...frErrors, ...frRetention,
 }

@@ -42,7 +42,8 @@
       "dayTotalHeading": "Day total",
       "time": "Time",
       "price": "Price",
-      "amount": "Amount"
+      "amount": "Amount",
+      "debtRepaid": "Repaid on loan"
     },
     "payslip": {
       "title": "Employee payslip",

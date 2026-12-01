@@ -47,6 +47,7 @@
     "theme": "Theme",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "themeSystem": "Same as device"
+    "themeSystem": "Same as device",
+    "debts": "Debts"
   }
 }

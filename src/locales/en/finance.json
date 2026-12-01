@@ -23,7 +23,8 @@
       "BANK_TRANSFER": "Bank transfer",
       "MOBILE_MONEY": "Mobile money",
       "OTHER": "Other",
-      "PREFINANCE_OFFSET": "Prefinance offset"
+      "PREFINANCE_OFFSET": "Prefinance offset",
+      "DEBT_OFFSET": "Loan repayment"
     },
     "status": {
       "RECORDED": "Recorded",
@@ -98,7 +99,11 @@
       "EXPENSE": "Expense",
       "PREFINANCE_DISBURSEMENT": "Prefinance disbursement",
       "SALARY_PAYOUT": "Salary payout",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "DEBT_LOAN": "Loan to a partner",
+      "DEBT_REPAYMENT": "Loan repayment",
+      "PURCHASE_PAYMENT_VOID": "Voided payment returned",
+      "EXPENSE_CANCELLED": "Cancelled expense returned"
     },
     "details": {
       "title": "Till of {{name}}",

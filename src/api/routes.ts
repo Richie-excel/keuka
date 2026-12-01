@@ -82,6 +82,15 @@ export const ApiRoutes = {
       `${API}/partners/prefinances/buyers/${buyerId}/balance`,
   },
 
+  debts: {
+    all: `${API}/partners/debts`,
+    summary: `${API}/partners/debts/summary`,
+    byId: (id: string) => `${API}/partners/debts/${id}`,
+    repayments: (id: string) => `${API}/partners/debts/${id}/repayments`,
+    /** One partner's whole financial position. */
+    partnerFinance: (partnerId: string) => `${API}/partners/${partnerId}/finance`,
+  },
+
   cashSessions: {
     all: `${API}/cash-sessions`,
     current: `${API}/cash-sessions/current`,

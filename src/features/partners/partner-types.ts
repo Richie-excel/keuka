@@ -55,6 +55,11 @@ export function buyerDetailsPath(buyerId: string): string {
   return `${PARTNERS_ROOT}/buyers/${buyerId}`;
 }
 
+/** A partner's account: their financial position and the money lent to them. */
+export function partnerAccountPath(partnerId: string): string {
+  return `${PARTNERS_ROOT}/${partnerId}/account`;
+}
+
 export function prefinanceDetailsPath(buyerId: string, prefinanceId: string): string {
   return `${buyerDetailsPath(buyerId)}/prefinance/${prefinanceId}`;
 }

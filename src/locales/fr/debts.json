@@ -1,0 +1,79 @@
+{
+  "debts": {
+    "title": "Dettes",
+    "description": "L’argent prêté par l’entreprise aux producteurs et autres partenaires, et ce qu’ils doivent encore.",
+    "emptyTitle": "Aucun prêt",
+    "emptyDescription": "Les prêts accordés depuis le compte d’un partenaire apparaissent ici.",
+    "summary": {
+      "outstanding": "Encore dû à l’entreprise",
+      "partnersInDebt": "Partenaires endettés"
+    },
+    "columns": {
+      "partner": "Partenaire",
+      "lentAt": "Prêté le",
+      "amount": "Prêté",
+      "repaid": "Remboursé",
+      "outstanding": "Reste dû",
+      "dueDate": "Échéance",
+      "status": "Statut"
+    },
+    "status": {
+      "OPEN": "Dû",
+      "PARTIALLY_REPAID": "Partiellement remboursé",
+      "REPAID": "Remboursé"
+    },
+    "lend": {
+      "action": "Prêter de l’argent",
+      "title": "Prêter de l’argent à {{name}}",
+      "description": "L’argent sort de la caisse ouverte. Le partenaire le doit jusqu’à son remboursement en espèces ou par le cacao qu’il vend.",
+      "amount": "Montant prêté",
+      "amountPlaceholder": "ex. 50000",
+      "dueDate": "À rembourser avant le",
+      "dueDateHint": "Facultatif : la date promise par le partenaire.",
+      "notes": "Remarques",
+      "notesPlaceholder": "ex. Frais de scolarité, avant la récolte",
+      "submit": "Prêter depuis la caisse"
+    },
+    "repay": {
+      "action": "Enregistrer un remboursement",
+      "title": "Enregistrer un remboursement",
+      "description": "{{name}} doit encore {{amount}} sur ce prêt.",
+      "amount": "Montant remboursé",
+      "amountHint": "Reste dû : {{amount}}.",
+      "tooMuch": "Plus que ce qui reste dû.",
+      "submit": "Enregistrer le remboursement"
+    },
+    "details": {
+      "title": "Prêt à {{name}}",
+      "description": "Prêté le {{date}} par {{name}}",
+      "repayments": "Remboursements",
+      "noRepayments": "Rien n’a encore été remboursé.",
+      "openPurchase": "Ouvrir l’achat"
+    },
+    "account": {
+      "title": "Compte du partenaire",
+      "back": "Retour aux partenaires",
+      "open": "Situation financière",
+      "loans": "Prêts",
+      "loansHint": "Le cacao d’un producteur rembourse d’abord ses prêts, du plus ancien au plus récent ; seul le reste lui est payé. Les remboursements en espèces entrent dans la caisse."
+    },
+    "finance": {
+      "owesCompany": "Doit à l’entreprise",
+      "owesCompanyHint_one": "{{count}} prêt en cours",
+      "owesCompanyHint_other": "{{count}} prêts en cours",
+      "owesCompanyBuyerHint_one": "Préfinancement : {{count}} avance en cours",
+      "owesCompanyBuyerHint_other": "Préfinancement : {{count}} avances en cours",
+      "companyOwes": "L’entreprise lui doit",
+      "companyOwesHint": "Cacao acheté, pas encore payé",
+      "net": "Solde",
+      "netCompanyOwes": "En sa faveur : l’entreprise lui doit",
+      "netPartnerOwes": "En faveur de l’entreprise : il lui doit",
+      "netEven": "Personne ne doit rien",
+      "cocoaSold": "Cacao vendu à l’entreprise",
+      "cocoaSoldHint_one": "{{count}} achat · {{weight}} · dernier le {{date}}",
+      "cocoaSoldHint_other": "{{count}} achats · {{weight}} · dernier le {{date}}",
+      "loans": "Prêté au total",
+      "loansHint": "Remboursé {{repaid}}, dont {{byCocoa}} par le cacao"
+    }
+  }
+}

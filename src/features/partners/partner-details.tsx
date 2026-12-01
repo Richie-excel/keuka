@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Pencil } from "lucide-react";
+import { PartnerFinanceSummary } from "@/features/debts/partner-finance-summary";
 import {
   Dialog,
   DialogContent,
@@ -14,7 +15,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { formatDateTime } from "@/lib/utils";
 import { PartnerKind, PartnerType } from "@/enums";
 import type { PartnerResponse } from "@/interfaces";
-import { buyerDetailsPath } from "./partner-types";
+import { buyerDetailsPath, partnerAccountPath } from "./partner-types";
 
 /**
  * A partner's record, read-only. Buyers additionally link to their own page,
@@ -80,6 +81,9 @@ export function PartnerDetailsDialog({
               <Detail label={t("partners.fields.updatedAt")} value={formatDateTime(partner.updatedAt)} />
             </dl>
 
+            {/* Their money with the company, at a glance. */}
+            <PartnerFinanceSummary partnerId={partner.id} compact />
+
             {partner.notes && (
               <div className="text-sm">
                 <p className="text-cocoa-500">{t("partners.fields.notes")}</p>
@@ -90,6 +94,14 @@ export function PartnerDetailsDialog({
         )}
 
         <DialogFooter>
+          {partner && (
+            <Button asChild variant="outline">
+              <Link to={partnerAccountPath(partner.id)}>
+                {t("debts.account.open")}
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </Button>
+          )}
           {partner && isBuyer && (
             <Button asChild variant="outline">
               <Link to={buyerDetailsPath(partner.id)}>

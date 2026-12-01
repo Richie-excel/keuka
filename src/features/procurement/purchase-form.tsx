@@ -29,6 +29,7 @@ import type {
 } from "@/interfaces";
 import { useCurrentCocoaPrice } from "@/shared/hooks/use-cocoa-prices";
 import { usePrefinances } from "@/shared/hooks/use-prefinances";
+import { useDebts } from "@/shared/hooks/use-debts";
 import { LOOKUP_PAGE_SIZE } from "@/constants";
 import { previewPrefinanceSettlement } from "./prefinance-settlement";
 import { PaidNowSection } from "./paid-now-section";
@@ -167,12 +168,26 @@ export function PurchaseForm({
       : undefined;
   const hasSettlement = Boolean(settlement && settlement.settledValue > 0);
 
-  // What is left to pay once any prefinance repayment is taken off.
-  const amountToPay = settlement
+  // A new purchase from a farmer who owes the company money first repays it
+  // (the server keeps it back as a DEBT_OFFSET), so the preview reads their loans.
+  const isNewFarmerPurchase = !purchase && selectedPartnerType === PartnerType.FARMER;
+  const farmerDebts = useDebts(
+    { page: 1, size: LOOKUP_PAGE_SIZE },
+    partnerId,
+    isNewFarmerPurchase && Boolean(partnerId) && hasPermission(PermissionKey.DEBT_READ),
+  );
+  const farmerOwes = isNewFarmerPurchase
+    ? (farmerDebts.data?.content ?? []).reduce((sum, debt) => sum + debt.outstanding, 0)
+    : 0;
+
+  const valueBeforeLoans = settlement
     ? settlement.toPay
     : previewUnitPrice !== undefined && Number.isFinite(netWeightValue) && netWeightValue > 0
       ? Math.round(previewUnitPrice * netWeightValue * 100) / 100
       : 0;
+  const debtRepaid = Math.min(farmerOwes, valueBeforeLoans);
+  // What is left to pay once any prefinance or loan repayment is taken off.
+  const amountToPay = Math.round((valueBeforeLoans - debtRepaid) * 100) / 100;
   const showPaidNow = canPayNow && amountToPay > 0;
   const payNowAmount = dirtyFields.payAmount
     ? payAmount
@@ -400,20 +415,35 @@ export function PurchaseForm({
             </div>
           </>
         )}
+        {debtRepaid > 0 && (
+          <>
+            <div className="mt-2 flex items-center justify-between text-sm">
+              <span className="text-cocoa-500">{t("purchases.purchaseValue")}</span>
+              <span className="font-medium text-cocoa-900">{formatMoney(valueBeforeLoans)}</span>
+            </div>
+            <div className="mt-1 flex items-center justify-between text-sm">
+              <span className="text-cocoa-500">{t("purchases.debtRepaid")}</span>
+              <span className="font-medium text-pod-700">−{formatMoney(debtRepaid)}</span>
+            </div>
+          </>
+        )}
         <div className="mt-2 flex items-center justify-between border-t border-cocoa-100 pt-2">
           <span className="font-bold text-cocoa-700">
             {t("purchases.amountToPay")}
           </span>
           <span className="text-lg font-semibold text-cocoa-900">
-            {settlement
-              ? formatMoney(settlement.toPay)
-              : previewUnitPrice === undefined || !Number.isFinite(netWeightValue)
-                ? "—"
-                : formatMoney(previewUnitPrice * netWeightValue)}
+            {settlement || (previewUnitPrice !== undefined && Number.isFinite(netWeightValue))
+              ? formatMoney(amountToPay)
+              : "—"}
           </span>
         </div>
         {hasSettlement && (
           <p className="mt-2 text-xs text-cocoa-500">{t("purchases.prefinanceRepaidNote")}</p>
+        )}
+        {debtRepaid > 0 && (
+          <p className="mt-2 text-xs text-cocoa-500">
+            {t("purchases.debtRepaidNote", { amount: formatMoney(farmerOwes) })}
+          </p>
         )}
         {currentPrice.isError && !purchase && (
           <p role="alert" className="mt-2 text-xs text-destructive">

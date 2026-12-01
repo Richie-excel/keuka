@@ -139,6 +139,12 @@ export function PurchaseReceipt({
                   value={`− ${formatMoney(settlement.prefinanceRepaid)}`}
                 />
               )}
+              {settlement.debtRepaid > 0 && (
+                <SettlementRow
+                  label={t("documents.receipt.debtRepaid")}
+                  value={`− ${formatMoney(settlement.debtRepaid)}`}
+                />
+              )}
               {settlement.payments.map((payment, index) => (
                 <SettlementRow
                   key={index}

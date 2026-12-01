@@ -1,6 +1,7 @@
 import type {
   CashMovementType,
   CashSessionStatus,
+  DebtStatus,
   DeliveryStatus,
   EmployeeType,
   ExpenseStatus,
@@ -677,6 +678,90 @@ export interface CreateDisbursementRequest {
   disbursedAt?: string;
   cashSessionId?: string;
   reference?: string;
+}
+
+/* ================================================================== *
+ * Partner debts — debt.dto.*
+ * ================================================================== */
+
+/** `debt.dto.DebtRepaymentResponse`. `purchaseId` is set for a DEBT_OFFSET. */
+export interface DebtRepaymentResponse {
+  id: string;
+  debtId: string;
+  amount: number;
+  method: PaymentMethod;
+  repaidAt: string;
+  cashSessionId?: string | null;
+  purchaseId?: string | null;
+  reference?: string | null;
+}
+
+/**
+ * `debt.dto.DebtResponse`: money the company lent a partner (not a buyer:
+ * buyers are prefinanced). `repayments` is filled on the single-debt call only.
+ */
+export interface DebtResponse {
+  id: string;
+  partnerId: string;
+  partnerName?: string | null;
+  amount: number;
+  repaidAmount: number;
+  /** `amount − repaidAmount`, computed by the server. */
+  outstanding: number;
+  currency: string;
+  lentAt: string;
+  dueDate?: string | null;
+  status: DebtStatus;
+  notes?: string | null;
+  recordedByName?: string | null;
+  repayments: DebtRepaymentResponse[];
+}
+
+/** `debt.dto.CreateDebtRequest`: cash leaves a till (refused with none open). */
+export interface CreateDebtRequest {
+  partnerId: string;
+  amount: number;
+  dueDate?: string;
+  notes?: string;
+  cashSessionId?: string;
+}
+
+/** `debt.dto.RepayDebtRequest`: CASH goes into a till. */
+export interface RepayDebtRequest {
+  amount: number;
+  method: PaymentMethod;
+  cashSessionId?: string;
+  reference?: string;
+}
+
+/** `debt.dto.DebtSummaryResponse`: loans outstanding over every partner. */
+export interface DebtSummaryResponse {
+  outstanding: number;
+  partnersInDebt: number;
+}
+
+/**
+ * `debt.dto.PartnerFinanceResponse`: everything between the company and one
+ * partner, in money. `net` > 0: the company owes them; < 0: they owe it.
+ */
+export interface PartnerFinanceResponse {
+  partnerId: string;
+  partnerName: string;
+  partnerType: PartnerType;
+  debts: { lent: number; repaid: number; outstanding: number; open: number };
+  purchases: {
+    count: number;
+    netKg: number;
+    amount: number;
+    paid: number;
+    unpaid: number;
+    repaidByDebtOffset: number;
+    lastPurchaseAt?: string | null;
+  };
+  prefinance: { owes: number; owedToBuyer: number; openAdvances: number };
+  owesCompany: number;
+  companyOwes: number;
+  net: number;
 }
 
 /* ================================================================== *

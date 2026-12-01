@@ -47,6 +47,7 @@
     "theme": "Thème",
     "themeLight": "Clair",
     "themeDark": "Sombre",
-    "themeSystem": "Comme l’appareil"
+    "themeSystem": "Comme l’appareil",
+    "debts": "Dettes"
   }
 }

@@ -16,7 +16,7 @@ import { formatDate, formatDateTime, formatMoney, formatWeight } from "@/lib/uti
 import { formatReceiptNo } from "@/components/documents/types";
 import { PaymentMethod, PaymentStatus, PermissionKey } from "@/enums";
 import type { PaymentResponse, PurchaseDeliveryResponse } from "@/interfaces";
-import { buyerDetailsPath, prefinanceDetailsPath } from "@/features/partners/partner-types";
+import { buyerDetailsPath, prefinanceDetailsPath, partnerAccountPath } from "@/features/partners/partner-types";
 import { usePurchaseReceiptPrinter } from "./use-purchase-receipt";
 
 const PREFINANCE_REF = "PREFINANCE:";
@@ -101,6 +101,18 @@ export function PurchaseDetailsPage() {
             </Link>
           ) : (
             "—"
+          );
+        }
+        // A debt offset repays money lent to the farmer: open their account.
+        if (p.method === PaymentMethod.DEBT_OFFSET && purchase?.farmerId) {
+          return (
+            <Link
+              to={partnerAccountPath(purchase.farmerId)}
+              className="inline-flex items-center gap-1 font-medium text-cocoa-700 hover:underline"
+            >
+              {t("purchases.details.openLoans")}
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
           );
         }
         return p.reference || "—";
