@@ -7,12 +7,6 @@ import type { Connect, Plugin } from "vite";
 
 const BASE = "/keuka/";
 
-/**
- * The app answers at `/keuka` itself, without the trailing slash, in `npm run
- * dev` and `npm run preview` (vercel.json does the same live). Vite only
- * serves the base WITH its slash, so `/keuka` is passed to it as `/keuka/`
- * without changing the address in the browser; `/` redirects to `/keuka`.
- */
 function serveBaseWithoutSlash(): Plugin {
   const rewrite: Connect.NextHandleFunction = (req, res, next) => {
     const [path, query] = (req.url ?? "").split("?");
@@ -33,10 +27,7 @@ function serveBaseWithoutSlash(): Plugin {
 }
 
 export default defineConfig({
-  // Every route and asset is served under /keuka/ (e.g. /keuka/login).
   base: BASE,
-  // Build into dist/keuka so the files sit at the same path the app is served
-  // from; vercel.json serves dist/ as the site root.
   build: { outDir: "dist/keuka" },
   plugins: [
     serveBaseWithoutSlash(),
@@ -82,8 +73,6 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/keuka/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,ico,jpg}'],
-        // The app script is over workbox's 2 MiB default since the charts library; it
-        // must still be precached, or the app would not open offline.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       devOptions: {

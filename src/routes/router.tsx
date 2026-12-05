@@ -91,7 +91,7 @@ export const router = createBrowserRouter(
           path: "/",
           element: <HomePage />,
           handle: {
-            backdrop: "sunset",
+            backdrop: "farm",
             backdropOverlay: "bg-cocoa-900/80",
           } satisfies BackdropHandle,
         },
@@ -107,7 +107,7 @@ export const router = createBrowserRouter(
           path: "/login",
           element: <LoginPage />,
           handle: {
-            backdrop: "beans",
+            backdrop: "farm",
             backdropOverlay:
               "bg-linear-to-b from-cocoa-900/70 via-cocoa-900/60 to-cocoa-900/85",
           } satisfies BackdropHandle,
@@ -116,13 +116,7 @@ export const router = createBrowserRouter(
         { path: "/session-expired", element: <SessionExpiredPage /> },
         {
           element: <DashboardLayout />,
-          // Dark enough for the frosted cards to stand out; every text sits on glass.
-          handle: {
-            backdrop: "farm",
-            backdropImage: "blur-md",
-            backdropOverlay:
-              "bg-linear-to-br from-cocoa-900/55 via-cocoa-900/40 to-cocoa-900/60 dark:from-cocoa-900/85 dark:via-cocoa-900/80 dark:to-cocoa-900/90",
-          } satisfies BackdropHandle,
+          // The signed-in app has a plain background: no photo, solid cards.
           children: [
             {
               path: "/auth/change-password",

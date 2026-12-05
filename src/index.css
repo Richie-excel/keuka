@@ -383,25 +383,3 @@
   }
 }
 
-/*
- * The signed-in app (DashboardLayout): frosted glass over the page photo.
- * Cards and the sidebar become translucent and blur what is behind them;
- * dialogs and menus open in portals outside this wrapper and stay solid.
- */
-.glass-app {
-  --card: rgb(255 255 255 / 0.88);
-  --sidebar: rgb(255 255 255 / 0.84);
-}
-.dark .glass-app {
-  --card: rgb(42 28 19 / 0.84);
-  --sidebar: rgb(42 28 19 / 0.78);
-}
-.glass-app [data-slot="card"],
-.glass-app [data-slot="page-header"],
-.glass-app [data-sidebar="sidebar"] {
-  backdrop-filter: blur(8px) saturate(1.2);
-}
-.glass-app [data-slot="card"],
-.glass-app [data-slot="page-header"] {
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.35);
-}
