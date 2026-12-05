@@ -27,14 +27,15 @@ interface RoleStyle {
  * One look per built-in role, kept here so "Cashier" is the same colour on
  * the users list, the profile and the sidebar, like StatusBadge does for
  * statuses. A role a company created itself is shown neutral, with a tag.
+ * Each has a dark-mode tint: a pale badge on a dark page reads as a hole.
  */
 const ROLE_STYLES: Record<string, RoleStyle> = {
-  [SystemRole.SYSADMIN]: { icon: ShieldCheck, className: "bg-slate-100 text-slate-700 ring-slate-200" },
-  [SystemRole.BOSS]: { icon: Crown, className: "bg-cocoa-100 text-cocoa-900 ring-cocoa-300" },
-  [SystemRole.CASHIER]: { icon: Wallet, className: "bg-pod-100 text-pod-700 ring-pod-500/30" },
-  [SystemRole.INVENTORY]: { icon: Package, className: "bg-amber-100 text-amber-700 ring-amber-500/30" },
-  [SystemRole.STAFF]: { icon: UserCog, className: "bg-sky-100 text-sky-800 ring-sky-200" },
-  [SystemRole.BUYER]: { icon: ShoppingBasket, className: "bg-violet-100 text-violet-800 ring-violet-200" },
+  [SystemRole.SYSADMIN]: { icon: ShieldCheck, className: "bg-slate-100 text-slate-700 ring-slate-200 dark:bg-white/10 dark:ring-white/20" },
+  [SystemRole.BOSS]: { icon: Crown, className: "bg-cocoa-100/90 text-cocoa-900 ring-cocoa-300 dark:bg-cocoa-500/35 dark:ring-cocoa-300/40" },
+  [SystemRole.CASHIER]: { icon: Wallet, className: "bg-pod-100 text-pod-700 ring-pod-500/30 dark:bg-pod-500/30 dark:text-pod-100 dark:ring-pod-500/50" },
+  [SystemRole.INVENTORY]: { icon: Package, className: "bg-amber-100 text-amber-700 ring-amber-500/30 dark:bg-amber-500/25 dark:text-amber-100 dark:ring-amber-500/50" },
+  [SystemRole.STAFF]: { icon: UserCog, className: "bg-sky-100 text-sky-800 ring-sky-200 dark:bg-sky-500/20 dark:text-sky-100 dark:ring-sky-400/40" },
+  [SystemRole.BUYER]: { icon: ShoppingBasket, className: "bg-violet-100 text-violet-800 ring-violet-200 dark:bg-violet-500/20 dark:text-violet-100 dark:ring-violet-400/40" },
 };
 
 const CUSTOM_ROLE: RoleStyle = {

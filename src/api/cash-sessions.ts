@@ -1,6 +1,6 @@
 import { ApiRoutes } from "@/api/routes";
 import { apiClient } from "@/lib/api-client";
-import { withPageQuery } from "@/api/paging";
+import { withPageQuery, withQueryParam } from "@/api/paging";
 import type {
   AddCashProvisionRequest,
   CashierResponse,
@@ -47,12 +47,15 @@ export const cashSessionsApi = {
   },
 
   /**
-   * The open till the caller's cash goes through (a cashier's own; for anyone
-   * else, the cashier till their cash payments come from), or `null` (204).
-   * Use this, not the list: the list holds every till in the company.
+   * The open till of the caller's warehouse (the boss may name another), or
+   * `null` (204). Use this, not the list: the list holds every till in the company.
    */
-  async current(): Promise<CashSessionResponse | null> {
-    return (await apiClient.get<CashSessionResponse | undefined>(ApiRoutes.cashSessions.current)) ?? null;
+  async current(warehouseId?: string): Promise<CashSessionResponse | null> {
+    return (
+      (await apiClient.get<CashSessionResponse | undefined>(
+        withQueryParam(ApiRoutes.cashSessions.current, "warehouseId", warehouseId),
+      )) ?? null
+    );
   },
 
   byId(id: string): Promise<CashSessionResponse> {

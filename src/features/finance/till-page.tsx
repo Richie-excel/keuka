@@ -21,6 +21,14 @@ import { StatCard } from "@/components/stat-card";
 import { StatusBadge } from "@/components/status-badge";
 import { PageHeader } from "@/shared/layout/page-header";
 import { useAuth } from "@/shared/hooks/useAuth";
+import { useWarehouses } from "@/shared/hooks/use-warehouses";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   useCashSessions,
   useCloseCashSession,
@@ -28,7 +36,7 @@ import {
   usePendingProvisions,
 } from "@/shared/hooks/use-cash-sessions";
 import { formatDateTime, formatMoney } from "@/lib/utils";
-import { PAGE_SIZE } from "@/constants";
+import { PAGE_SIZE, WAREHOUSE_PAGE_SIZE } from "@/constants";
 import { CashMovementType, CashSessionStatus, PermissionKey, SystemRole } from "@/enums";
 import type { CashProvisionResponse, CashSessionResponse } from "@/interfaces";
 import { OpenTillDialog, ProvisionDialog, TillAmountDialog } from "./till-dialogs";
@@ -57,28 +65,40 @@ const PROVISION = "PROVISION";
  */
 export function TillPage() {
   const { t } = useTranslation();
-  const { hasPermission, hasAnyRole, user } = useAuth();
+  const { hasPermission, hasAnyRole } = useAuth();
   const [action, setAction] = useState<TillAction>(null);
   const [page, setPage] = useState(1);
   const [viewing, setViewing] = useState<CashSessionResponse | null>(null);
 
-  // Only a cashier opens a till, and closes their own; the boss provisions it.
+  // The company has ONE till: a cashier or the boss opens it, only a cashier
+  // closes it, and the boss provisions it.
   const isCashier = hasAnyRole(SystemRole.CASHIER);
-  const canOpen = isCashier && hasPermission(PermissionKey.CASH_SESSION_CREATE);
+  const canOpen =
+    hasAnyRole(SystemRole.CASHIER, SystemRole.BOSS) && hasPermission(PermissionKey.CASH_SESSION_CREATE);
   const canUpdate = hasPermission(PermissionKey.CASH_SESSION_UPDATE);
   const canProvide = !isCashier && canUpdate;
   // Running costs are paid from this till too (vehicle parts, fuel, office supplies…).
   const canRecordExpense = hasPermission(PermissionKey.EXPENSE_CREATE);
   const [recordingExpense, setRecordingExpense] = useState(false);
 
-  const current = useOpenCashSession();
+  // Each warehouse has its own till. The boss picks which one he looks at
+  // (and opens); a cashier always sees their own warehouse's.
+  const warehouses = useWarehouses(
+    { page: 1, size: WAREHOUSE_PAGE_SIZE },
+    !isCashier && hasPermission(PermissionKey.WAREHOUSE_READ),
+  );
+  const warehouseList = (warehouses.data?.content ?? []).filter((warehouse) => warehouse.active);
+  const [pickedWarehouse, setPickedWarehouse] = useState("");
+  const warehouseId = isCashier
+    ? undefined
+    : pickedWarehouse || (warehouseList.length > 1 ? warehouseList[0].id : undefined);
+  const current = useOpenCashSession(true, warehouseId);
   const history = useCashSessions({ page, size: PAGE_SIZE });
   const pendingProvisions = usePendingProvisions();
   const closeTill = useCloseCashSession();
 
   const till = current.openSession;
-  const ownsTill = Boolean(till && user && till.openedBy === user.id);
-  const canClose = ownsTill && canUpdate;
+  const canClose = isCashier && canUpdate;
   const waiting = pendingProvisions.data ?? [];
   const printer = useDocumentPrinter();
   const printPrompt = usePrintPrompt();
@@ -108,6 +128,7 @@ export function TillPage() {
 
   const historyColumns: Column<CashSessionResponse>[] = [
     { header: t("till.columns.cashier"), cell: (s) => s.openedByName ?? "—" },
+    { header: t("till.columns.warehouse"), cell: (s) => s.warehouseName ?? "—", hideOnMobile: true },
     {
       header: t("till.columns.opened"),
       cell: (s) => formatDateTime(s.openedAt),
@@ -162,11 +183,36 @@ export function TillPage() {
     <div className="space-y-6">
       <PageSkeleton loading={current.isPending}>
         <div className="space-y-6">
+          {warehouseList.length > 1 && (
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium">{t("till.warehouse")}</span>
+              <Select
+                value={warehouseId ?? ""}
+                onValueChange={setPickedWarehouse}
+              >
+                <SelectTrigger className="w-60" aria-label={t("till.warehouse")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {warehouseList.map((warehouse) => (
+                    <SelectItem key={warehouse.id} value={warehouse.id}>
+                      {warehouse.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           <PageHeader
             title={t("till.title")}
             description={
-              till && !ownsTill
-                ? t("till.viewingCashierTill", { name: till.openedByName ?? "—" })
+              till
+                ? till.warehouseName
+                  ? t("till.warehouseTill", {
+                      warehouse: till.warehouseName,
+                      name: till.openedByName ?? "—",
+                    })
+                  : t("till.openedBy", { name: till.openedByName ?? "—" })
                 : t("till.description")
             }
             icon={Wallet}
@@ -212,10 +258,18 @@ export function TillPage() {
                   )}
                 </div>
               ) : canOpen ? (
-                <Button type="button" onClick={() => setAction("open")}>
-                  <Vault aria-hidden="true" />
-                  {t("till.openTill")}
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button type="button" onClick={() => setAction("open")}>
+                    <Vault aria-hidden="true" />
+                    {t("till.openTill")}
+                  </Button>
+                  {canProvide && (
+                    <Button type="button" variant="outline" onClick={() => setAction("provision")}>
+                      <PlusCircle aria-hidden="true" />
+                      {t("till.addProvision")}
+                    </Button>
+                  )}
+                </div>
               ) : canProvide ? (
                 // The till stays closed: the provision waits for the cashier to open it.
                 <Button type="button" onClick={() => setAction("provision")}>
@@ -355,6 +409,7 @@ export function TillPage() {
       <ExpenseDialog open={recordingExpense} onOpenChange={setRecordingExpense} />
       {canOpen && (
         <OpenTillDialog
+          warehouseId={warehouseId}
           open={action === "open"}
           onOpenChange={(open) => !open && setAction(null)}
         />

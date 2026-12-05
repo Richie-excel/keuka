@@ -121,6 +121,7 @@
       "CUSTOM_ROLES": "Custom roles",
       "AUDIT_LOG": "Audit log",
       "AI_ANALYSIS": "AI business analysis"
-    }
+    },
+    "planLabel": "{{name}} · {{period}}"
   }
 }

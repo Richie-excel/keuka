@@ -17,6 +17,7 @@ import {
   SubscriptionStatusBadge,
   TenantStatusBadge,
 } from "@/features/subscription/subscription-status-badge";
+import { usePlanLabel } from "./use-plan-label";
 
 /**
  * Subscriptions across every enterprise, read from the tenant register.
@@ -34,6 +35,7 @@ import {
  */
 export function PlatformSubscriptions() {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
   const { hasPermission } = useAuth();
   const canManage = hasPermission(PermissionKey.TENANT_UPDATE);
   const [page, setPage] = useState(1);
@@ -55,7 +57,7 @@ export function PlatformSubscriptions() {
       cell: (row) => row.companyCode,
       hideOnMobile: true,
     },
-    { header: t("subscription.plan"), cell: (row) => row.planCode },
+    { header: t("subscription.plan"), cell: (row) => planName(row.planCode) },
     {
       header: t("subscription.subscriptionStatus"),
       cell: (row) => (

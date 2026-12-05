@@ -46,10 +46,11 @@ export function useCashSession(id: string | undefined) {
  * cashier UI — pay buttons, expense entry, salary payouts. It used to scan the
  * first page of ALL sessions, which could pick another cashier's till.
  */
-export function useOpenCashSession(enabled = true) {
+/** The open till of the caller's warehouse, or of `warehouseId` (the boss's choice). */
+export function useOpenCashSession(enabled = true, warehouseId?: string) {
   const query = useQuery({
-    queryKey: qk.cashSessions.open(),
-    queryFn: () => cashSessionsApi.current(),
+    queryKey: [...qk.cashSessions.open(), warehouseId ?? "mine"],
+    queryFn: () => cashSessionsApi.current(warehouseId),
     enabled,
   });
 

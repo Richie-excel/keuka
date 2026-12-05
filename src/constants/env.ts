@@ -66,8 +66,8 @@ export const BACKDROPS = {
 
 
 // ── Loading skeletons ───────────────────────────────────────────────────────
-/** Minimum time a page shows its skeleton, even when data arrives sooner. */
-export const SKELETON_DURATION_MS = readInt("VITE_SKELETON_DURATION_MS", 5000);
+/** Once a skeleton shows (only while loading), it stays at least this long so it never flashes. */
+export const SKELETON_DURATION_MS = readInt("VITE_SKELETON_DURATION_MS", 400);
 
 // ── Page sizes ──────────────────────────────────────────────────────────────
 /** Rows per page on the main registers (purchases, buyers, users, …). */

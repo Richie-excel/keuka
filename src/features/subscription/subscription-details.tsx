@@ -5,6 +5,7 @@ import {
   SubscriptionStatusBadge,
   TenantStatusBadge,
 } from "@/features/subscription/subscription-status-badge";
+import { usePlanLabel } from "./use-plan-label";
 
 /** One label/value pair. Local so the subscription screen owes nothing to a
  *  component that lives inside the enterprises feature. */
@@ -30,6 +31,7 @@ export function SubscriptionDetails({
   subscription: SubscriptionResponse;
 }) {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
 
   return (
     <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -47,7 +49,7 @@ export function SubscriptionDetails({
       />
       <Detail
         label={t("subscription.plan")}
-        value={subscription.planCode}
+        value={planName(subscription.planCode)}
       />
       <Detail
         label={t("subscription.tenantStatus")}

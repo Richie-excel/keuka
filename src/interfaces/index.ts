@@ -507,6 +507,9 @@ export interface CashSessionResponse {
   /** Who opened / closed the till (full name, else username). */
   openedByName?: string | null;
   closedByName?: string | null;
+  /** Each warehouse has its own till: the warehouse this is the till of. */
+  warehouseId?: string | null;
+  warehouseName?: string | null;
 }
 
 /**
@@ -515,6 +518,8 @@ export interface CashSessionResponse {
  */
 export interface OpenCashSessionRequest {
   notes?: string;
+  /** The warehouse whose till the boss opens; a cashier always opens their own. */
+  warehouseId?: string;
 }
 
 /** `finance.dto.CreateCashProvisionRequest`: cash the boss gives one cashier. */

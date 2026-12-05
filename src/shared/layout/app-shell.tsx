@@ -36,7 +36,6 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "../hooks/useAuth";
 import Loader from "@/components/loader";
-import { PageSkeleton } from "@/components/page-skeleton";
 
 function NavSubMenu({
   item,
@@ -107,7 +106,7 @@ function NavSubMenu({
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { user, isLoading, logout, isLoggingOut } = useAuth();
+  const { user, logout, isLoggingOut } = useAuth();
   const location = useLocation();
   const { t } = useTranslation();
   const aiAvailable = useAiAvailable();
@@ -123,7 +122,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="top-14.25 ml-px h-[calc(100svh-3.5rem)] overflow-hidden rounded-tl-lg border-cocoa-100"
       >
         <SidebarHeader className="rounded-tl-xl border-b border-cocoa-100">
-          <PageSkeleton loading={isLoading}>
             <div className="flex items-center justify-between gap-2 px-0.5 py-1 group-data-[collapsible=icon]:justify-center">
               <Avatar className="size-8 bg-cocoa-700 ring-1 ring-cocoa-100">
                 <AvatarImage
@@ -148,11 +146,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="hidden justify-center px-2 group-data-[collapsible=icon]:flex">
               <SidebarTrigger className="hidden text-cocoa-700 md:flex" />
             </div>
-          </PageSkeleton>
         </SidebarHeader>
 
         <SidebarContent>
-          <PageSkeleton loading={isLoading}>
             {groups.map((group, index) => (
               <SidebarGroup key={group.labelKey}>
                 <SidebarGroupLabel>{t(group.labelKey)}</SidebarGroupLabel>
@@ -198,12 +194,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {index < groups.length - 1 && <SidebarSeparator />}
               </SidebarGroup>
             ))}
-          </PageSkeleton>
         </SidebarContent>
 
         <SidebarFooter>
           <SidebarSeparator />
-          <PageSkeleton loading={isLoading}>
             {/* Collapsed, the footer's own padding already leaves exactly the button's 2rem: no px-2 here, or the button overflows and is clipped. */}
             <div className="flex items-center justify-between gap-2 px-2 py-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
               <div className="group-data-[collapsible=icon]:hidden">
@@ -227,7 +221,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </span>
               </SidebarMenuButton>
             </div>
-          </PageSkeleton>
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>

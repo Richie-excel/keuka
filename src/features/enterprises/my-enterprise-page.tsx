@@ -16,6 +16,7 @@ import { useApiErrorMessage } from "@/shared/hooks/use-api-error-message";
 import { Detail } from "@/features/enterprises/detail-list";
 import { WarehouseDialog } from "@/features/enterprises/warehouse-dialog";
 import { CompanyContactDialog } from "@/features/enterprises/company-contact-dialog";
+import { usePlanLabel } from "@/features/subscription/use-plan-label";
 
 type WarehouseDialogState =
   | { mode: "create" }
@@ -43,6 +44,7 @@ type WarehouseDialogState =
  */
 export function MyEnterprisePage() {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
   const { hasPermission, hasAnyRole } = useAuth();
   const [dialog, setDialog] = useState<WarehouseDialogState>(null);
   const [contactOpen, setContactOpen] = useState(false);
@@ -136,7 +138,7 @@ export function MyEnterprisePage() {
               />
               <Detail
                 label={t("dashboard.enterprise.plan")}
-                value={subscription.data.planCode}
+                value={planName(subscription.data.planCode)}
               />
               <Detail
                 label={t("dashboard.enterprise.subscriptionStatus")}

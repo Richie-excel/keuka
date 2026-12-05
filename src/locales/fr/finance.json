@@ -52,7 +52,7 @@
     "openTill": "Ouvrir la caisse",
     "closeTill": "Clôturer la caisse",
     "addProvision": "Ajouter une provision",
-    "openDescription": "La caisse s'ouvre avec les espèces comptées à sa dernière clôture, plus les provisions que le patron vous a remises.",
+    "openDescription": "La caisse s’ouvre avec les espèces comptées à sa dernière clôture, plus les provisions en attente.",
     "provisionDescription": "Remettez des espèces à un caissier. Si sa caisse est fermée, la provision attend qu'il l'ouvre : elle ne l'ouvre pas.",
     "closeDescription": "Comptez les espèces en caisse. Tout écart avec le montant attendu est enregistré.",
     "openingFloat": "Fonds de caisse",
@@ -69,9 +69,9 @@
     "paidOut": "Sorties",
     "available": "Disponible",
     "openedAt": "Ouverte le {{date}}",
-    "closedTitle": "Votre caisse est fermée",
-    "closedDescription": "Ouvrez votre caisse pour recevoir les provisions en attente et enregistrer les paiements en espèces.",
-    "closedNoPermission": "Seul un caissier ouvre la caisse. Les paiements en espèces seront possibles dès qu'il l'aura ouverte.",
+    "closedTitle": "La caisse est fermée",
+    "closedDescription": "Ouvrez-la pour recevoir les provisions en attente et enregistrer les paiements en espèces.",
+    "closedNoPermission": "Seul un caissier ou le patron ouvre la caisse. Les paiements en espèces sont possibles une fois qu’elle est ouverte.",
     "provisionsHeading": "Provisions",
     "noProvisions": "Aucune provision ajoutée",
     "movementsHeading": "Tous les mouvements",
@@ -91,7 +91,8 @@
       "opened": "Ouverture",
       "status": "Statut",
       "balance": "Espèces en caisse",
-      "from": "Remise par"
+      "from": "Remise par",
+      "warehouse": "Entrepôt"
     },
     "referenceTypes": {
       "PROVISION": "Provision",
@@ -120,8 +121,10 @@
     "noCashiers": "Aucun caissier actif. Créez d'abord un compte avec le rôle Caissier.",
     "cashierTillOpen": "Sa caisse est ouverte : la provision y entre tout de suite.",
     "cashierTillClosed": "Sa caisse est fermée : la provision attendra qu'il l'ouvre.",
-    "viewingCashierTill": "La caisse de {{name}}, d'où sortent vos paiements en espèces.",
-    "pendingHeading": "Provisions en attente d'ouverture"
+    "pendingHeading": "Provisions en attente d'ouverture",
+    "openedBy": "La caisse, ouverte par {{name}}. Tous les paiements en espèces y passent.",
+    "warehouse": "Entrepôt",
+    "warehouseTill": "Caisse de {{warehouse}}, ouverte par {{name}}. Les paiements en espèces faits ici y passent."
   },
   "expenses": {
     "title": "Dépenses",

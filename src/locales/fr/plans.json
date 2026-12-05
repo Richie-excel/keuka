@@ -121,6 +121,7 @@
       "CUSTOM_ROLES": "Rôles personnalisés",
       "AUDIT_LOG": "Journal d’audit",
       "AI_ANALYSIS": "Analyse de l’activité par IA"
-    }
+    },
+    "planLabel": "{{name}} · {{period}}"
   }
 }

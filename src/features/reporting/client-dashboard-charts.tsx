@@ -22,29 +22,11 @@ import { formatWeight } from "@/lib/utils";
  * here decides what a user may see — the RBAC filter is the caller's job.
  */
 
-export interface PurchaseTrendPoint {
-  date: string;
-  value: number;
-}
-
-export function PurchaseTrendCard({ data }: { data: PurchaseTrendPoint[] }) {
-  const { t } = useTranslation();
-  return (
-    <ChartCard title={t("dashboard.client.purchaseTrend")}>
-      <BarChart data={data}>
-        <XAxis dataKey="date" tickLine={false} axisLine={false} tick={CHART_TICK} />
-        <YAxis
-          tickLine={false}
-          axisLine={false}
-          tick={CHART_TICK}
-          tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`}
-        />
-        <Tooltip formatter={(value) => <Money amount={Number(value)} />} wrapperClassName="rounded-lg"/>
-        <Bar dataKey="value" fill="var(--color-cocoa-700)" radius={[4, 4, 0, 0]} />
-      </BarChart>
-    </ChartCard>
-  );
-}
+// Purchase value by day is drawn with ECharts; see purchase-trend-card.tsx.
+export {
+  PurchaseTrendCard,
+  type PurchaseTrendPoint,
+} from "./purchase-trend-card";
 
 export interface PricePoint {
   date: string;
@@ -56,9 +38,15 @@ export function PriceHistoryCard({ data }: { data: PricePoint[] }) {
   return (
     <ChartCard title={t("dashboard.client.cocoaPriceHistory")}>
       <LineChart data={data}>
-        <XAxis dataKey="date" tickLine={false} axisLine={false} tick={CHART_TICK} />
+        <XAxis
+          dataKey="date"
+          tickLine={false}
+          axisLine={false}
+          tick={CHART_TICK}
+        />
         <YAxis tickLine={false} axisLine={false} tick={CHART_TICK} />
-        <Tooltip wrapperClassName="rounded-lg"
+        <Tooltip
+          wrapperClassName="rounded-lg"
           formatter={(value) => (
             <>
               <Money amount={Number(value)} />
@@ -122,9 +110,17 @@ export function PrefinanceBalancesCard({
   return (
     <ChartCard title={t("dashboard.client.buyerBalances")}>
       <BarChart data={data}>
-        <XAxis dataKey="buyer" tickLine={false} axisLine={false} tick={CHART_TICK} />
+        <XAxis
+          dataKey="buyer"
+          tickLine={false}
+          axisLine={false}
+          tick={CHART_TICK}
+        />
         <YAxis tickLine={false} axisLine={false} tick={CHART_TICK} />
-        <Tooltip wrapperClassName="rounded-lg" formatter={(value) => <Money amount={Number(value)} />} />
+        <Tooltip
+          wrapperClassName="rounded-lg"
+          formatter={(value) => <Money amount={Number(value)} />}
+        />
         <Bar dataKey="advanced" fill="var(--color-cocoa-300)" />
         <Bar dataKey="outstanding" fill="var(--color-amber-500)" />
       </BarChart>
@@ -139,15 +135,27 @@ export function StockBalanceCard({ quantityKg }: { quantityKg: number }) {
   return (
     <ChartCard title={t("dashboard.client.stockOnHand")}>
       <BarChart data={data}>
-        <XAxis dataKey="name" tickLine={false} axisLine={false} tick={CHART_TICK} />
+        <XAxis
+          dataKey="name"
+          tickLine={false}
+          axisLine={false}
+          tick={CHART_TICK}
+        />
         <YAxis
           tickLine={false}
           axisLine={false}
           tick={CHART_TICK}
           tickFormatter={(value) => formatWeight(Number(value))}
         />
-        <Tooltip wrapperClassName="rounded-lg" formatter={(value) => <Weight kg={Number(value)} />} />
-        <Bar dataKey="value" fill="var(--color-pod-500)" radius={[4, 4, 0, 0]} />
+        <Tooltip
+          wrapperClassName="rounded-lg"
+          formatter={(value) => <Weight kg={Number(value)} />}
+        />
+        <Bar
+          dataKey="value"
+          fill="var(--color-pod-500)"
+          radius={[4, 4, 0, 0]}
+        />
       </BarChart>
     </ChartCard>
   );

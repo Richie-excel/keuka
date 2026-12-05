@@ -22,12 +22,10 @@ import type {
   CreatePurchaseRequest,
   PartnerResponse,
   PurchaseResponse,
-  UserResponse,
 } from "@/interfaces";
 import { PurchaseFormDialog } from "./purchase-dialog";
 import { usePurchaseReceiptPrinter } from "./use-purchase-receipt";
 import { usePrintPrompt } from "@/components/documents/use-print-prompt";
-import { useUsers } from "@/shared/hooks/use-users";
 
 export function PurchasePage() {
   const { t } = useTranslation();
@@ -38,7 +36,6 @@ export function PurchasePage() {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const purchases = usePurchases({ page, size: PAGE_SIZE });
-  const users = useUsers();
   const partners = usePartners(undefined, {
     page: 1,
     size: LOOKUP_PAGE_SIZE,
@@ -57,12 +54,6 @@ export function PurchasePage() {
       partner,
     ]),
   );
-  const userById = new Map((users.data?.content ?? []).map((user: UserResponse) => [
-    user.id,
-    user,
-  ]),
-);
-
   const columns: Column<PurchaseResponse>[] = [
     {
       header: t("purchases.columnPartner"),
@@ -94,8 +85,8 @@ export function PurchasePage() {
     {
       header: t("purchases.columnRecordedBy"),
       cell: (purchase) => {
-        const recorder = purchase.recordedBy;
-        return recorder ? (userById.get(recorder)?.fullName + " ("+ userById.get(recorder)?.roles[0] + ")") : "-"
+        // The server sends the name: no need to read every user (a cashier may not).
+        return purchase.recordedByName ?? "—";
       },
       hideOnMobile: true,
     },

@@ -36,6 +36,7 @@ import { WarehouseDialog } from "@/features/enterprises/warehouse-dialog";
 import { PlatformSubscriptions } from "@/features/subscription/platform-subscriptions";
 import { TenantStatusBadge } from "@/features/subscription/subscription-status-badge";
 import { formatDateTime } from "@/lib/utils";
+import { usePlanLabel } from "@/features/subscription/use-plan-label";
 
 const FIRST_PAGE: PageParams = { page: 1, size: ADMIN_DASHBOARD_PAGE_SIZE };
 
@@ -57,6 +58,7 @@ type AdminDialog =
  */
 export function AdminDashboard() {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
   const { user, hasPermission } = useAuth();
   const [dialog, setDialog] = useState<AdminDialog>(null);
 
@@ -204,7 +206,7 @@ export function AdminDashboard() {
               }}
             >
               <DataTable
-                columns={enterpriseColumns(t)}
+                columns={enterpriseColumns(t, planName)}
                 rows={enterprises.data?.content ?? []}
                 rowKey={(item) => item.tenantId}
                 emptyTitle={t("dashboard.noEnterprises")}
@@ -353,11 +355,12 @@ function AdminSection({
 
 function enterpriseColumns(
   t: (key: string) => string,
+  planName: (code: string | null | undefined) => string,
 ): Column<EnterpriseResponse>[] {
   return [
     { header: t("dashboard.companyCode"), cell: (row) => row.companyCode },
     { header: t("dashboard.company"), cell: (row) => row.displayName },
-    { header: t("dashboard.enterprise.plan"), cell: (row) => row.planCode },
+    { header: t("dashboard.enterprise.plan"), cell: (row) => planName(row.planCode) },
     { header: t("dashboard.status"), cell: (row) => <TenantStatusBadge status={row.tenantStatus} /> },
   ];
 }

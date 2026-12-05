@@ -27,6 +27,10 @@ import {
   usePendingProvisions,
   useProvideCash,
 } from "@/shared/hooks/use-cash-sessions";
+import { useAuth } from "@/shared/hooks/useAuth";
+import { PermissionKey } from "@/enums";
+import { useWarehouses } from "@/shared/hooks/use-warehouses";
+import { WAREHOUSE_PAGE_SIZE } from "@/constants";
 import { TillForm, type TillFormProps } from "./till-form";
 
 export interface TillAmountDialogProps extends Omit<TillFormProps, "onClose"> {
@@ -61,15 +65,19 @@ export function TillAmountDialog({
 }
 
 /**
- * The cashier opens their till. Nothing to type: it starts with what was counted
- * at its last closing, and the provisions the boss gave go in.
+ * Opens a warehouse's till (the cashier's own; the boss the one chosen on the
+ * page). Nothing to type: it starts with what was counted at its last closing,
+ * and the provisions given to that warehouse's cashiers go in.
  */
 export function OpenTillDialog({
   open,
   onOpenChange,
+  warehouseId,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** The warehouse the boss chose; left out, the caller's own. */
+  warehouseId?: string;
 }) {
   const { t } = useTranslation();
   return (
@@ -79,26 +87,34 @@ export function OpenTillDialog({
           <DialogTitle>{t("till.openTill")}</DialogTitle>
           <DialogDescription>{t("till.openDescription")}</DialogDescription>
         </DialogHeader>
-        {open && <OpenTillBody onClose={() => onOpenChange(false)} />}
+        {open && <OpenTillBody warehouseId={warehouseId} onClose={() => onOpenChange(false)} />}
       </DialogContent>
     </Dialog>
   );
 }
 
-function OpenTillBody({ onClose }: { onClose: () => void }) {
+function OpenTillBody({ warehouseId, onClose }: { warehouseId?: string; onClose: () => void }) {
   const { t } = useTranslation();
+  const { hasPermission } = useAuth();
   const pending = usePendingProvisions();
+  // The boss sees every warehouse's waiting provisions: keep this till's.
+  const cashiers = useCashiers(Boolean(warehouseId) && hasPermission(PermissionKey.CASH_SESSION_UPDATE));
   const openTill = useOpenTill();
   const [error, setError] = useState<string>();
   useDialogBusy(openTill.isPending);
 
-  const provisions = pending.data ?? [];
+  const cashiersHere = new Set(
+    (cashiers.data ?? []).filter((cashier) => cashier.warehouseId === warehouseId).map((cashier) => cashier.id),
+  );
+  const provisions = (pending.data ?? []).filter(
+    (provision) => !warehouseId || !cashiers.data || cashiersHere.has(provision.cashierId),
+  );
   const total = provisions.reduce((sum, provision) => sum + provision.amount, 0);
 
   async function confirm() {
     setError(undefined);
     try {
-      await openTill.submitAsync({});
+      await openTill.submitAsync(warehouseId ? { warehouseId } : {});
       onClose();
     } catch (cause) {
       setError(apiErrorMessage(cause));
@@ -151,8 +167,8 @@ function OpenTillBody({ onClose }: { onClose: () => void }) {
 }
 
 /**
- * The boss gives a cashier cash. Into their till at once when it is open;
- * otherwise it waits for the cashier to open it. It never opens the till.
+ * The boss gives a chosen cashier cash: into their warehouse's till at once
+ * when it is open; otherwise it waits for that till to open. It never opens it.
  */
 export function ProvisionDialog({
   open,
@@ -192,8 +208,10 @@ function ProvisionBody({
 }) {
   const { t } = useTranslation();
   const cashiers = useCashiers();
+  const warehouses = useWarehouses({ page: 1, size: WAREHOUSE_PAGE_SIZE });
   const provide = useProvideCash();
   const list = cashiers.data ?? [];
+  const warehouseName = new Map((warehouses.data?.content ?? []).map((w) => [w.id, w.name]));
   const [picked, setPicked] = useState(defaultCashierId ?? "");
   // The only cashier needs no choosing.
   const chosen = picked || (list.length === 1 ? list[0].id : "");
@@ -225,7 +243,9 @@ function ProvisionBody({
             <SelectContent>
               {list.map((candidate) => (
                 <SelectItem key={candidate.id} value={candidate.id}>
-                  {candidate.name}
+                  {candidate.warehouseId && warehouseName.get(candidate.warehouseId)
+                    ? `${candidate.name} · ${warehouseName.get(candidate.warehouseId)}`
+                    : candidate.name}
                 </SelectItem>
               ))}
             </SelectContent>

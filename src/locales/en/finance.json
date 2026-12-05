@@ -52,7 +52,7 @@
     "openTill": "Open till",
     "closeTill": "Close till",
     "addProvision": "Add provision",
-    "openDescription": "The till opens with the cash counted at its last closing, plus the provisions the boss gave you.",
+    "openDescription": "The till opens with the cash counted at its last closing, plus the provisions waiting for it.",
     "provisionDescription": "Give a cashier cash. If their till is closed, the provision waits until they open it: it does not open it.",
     "closeDescription": "Count the cash in the till. Any difference with the expected amount is recorded as a variance.",
     "openingFloat": "Opening float",
@@ -69,9 +69,9 @@
     "paidOut": "Paid out",
     "available": "Available now",
     "openedAt": "Opened {{date}}",
-    "closedTitle": "Your till is closed",
-    "closedDescription": "Open your till to receive the waiting provisions and record cash payments.",
-    "closedNoPermission": "Only a cashier opens the till. Cash payments are possible once they have opened it.",
+    "closedTitle": "The till is closed",
+    "closedDescription": "Open it to receive the waiting provisions and record cash payments.",
+    "closedNoPermission": "Only a cashier or the boss opens the till. Cash payments are possible once it is open.",
     "provisionsHeading": "Provisions",
     "noProvisions": "No provisions added yet",
     "movementsHeading": "All movements",
@@ -91,7 +91,8 @@
       "opened": "Opened",
       "status": "Status",
       "balance": "Cash in till",
-      "from": "Given by"
+      "from": "Given by",
+      "warehouse": "Warehouse"
     },
     "referenceTypes": {
       "PROVISION": "Provision",
@@ -120,8 +121,10 @@
     "noCashiers": "No active cashier. First create an account with the Cashier role.",
     "cashierTillOpen": "Their till is open: the provision goes in at once.",
     "cashierTillClosed": "Their till is closed: the provision waits until they open it.",
-    "viewingCashierTill": "{{name}}'s till, which your cash payments come from.",
-    "pendingHeading": "Provisions waiting for the till to open"
+    "pendingHeading": "Provisions waiting for the till to open",
+    "openedBy": "The till, opened by {{name}}. Every cash payment goes through it.",
+    "warehouse": "Warehouse",
+    "warehouseTill": "Till of {{warehouse}}, opened by {{name}}. Cash payments made here go through it."
   },
   "expenses": {
     "title": "Expenses",

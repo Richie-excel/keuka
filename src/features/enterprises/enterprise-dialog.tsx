@@ -36,6 +36,7 @@ import { usePlans } from "@/shared/hooks/use-plans";
 import { useConfirm } from "@/shared/hooks/use-confirm";
 import { localizePlan } from "@/features/subscription/localize-plan";
 import { formatDate, formatMoney } from "@/lib/utils";
+import { usePlanLabel } from "@/features/subscription/use-plan-label";
 
 /** Enough for the whole catalogue: the operator picks from every active plan. */
 const PLAN_PICKER_SIZE = 100;
@@ -111,6 +112,7 @@ function EnterpriseView({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
   const setActive = useSetEnterpriseActive();
   // A company whose trial or paid period ran out is still ACTIVE as a tenant, but
   // has no access: it needs a new period (activate), not a suspension.
@@ -150,7 +152,7 @@ function EnterpriseView({
         />
         <Detail
           label={t("dashboard.enterprise.plan")}
-          value={enterprise.planCode}
+          value={planName(enterprise.planCode)}
         />
         <Detail
           label={t("dashboard.enterprise.periodEnd")}
@@ -217,6 +219,7 @@ function PlanChanger({
   onChanged: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const planName = usePlanLabel();
   const plans = usePlans({ page: 1, size: PLAN_PICKER_SIZE });
   const changePlan = useChangeEnterprisePlan();
   const { ask, dialogProps } = useConfirm();
@@ -259,7 +262,7 @@ function PlanChanger({
           <SelectContent>
             {options.map((plan) => (
               <SelectItem key={plan.code} value={plan.code} disabled={plan.code === enterprise.planCode}>
-                {plan.name} · {formatMoney(plan.priceAmount)} {plan.currency}
+                {planName(plan.code)} · {formatMoney(plan.priceAmount)} {plan.currency}
               </SelectItem>
             ))}
           </SelectContent>

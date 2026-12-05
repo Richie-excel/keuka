@@ -20,6 +20,7 @@ import {
 import { EnterpriseDialog } from "@/features/enterprises/enterprise-dialog";
 import { TenantStatusBadge } from "@/features/subscription/subscription-status-badge";
 import { WarehouseDialog } from "@/features/enterprises/warehouse-dialog";
+import { usePlanLabel } from "@/features/subscription/use-plan-label";
 
 type DialogState =
   | { kind: "enterprise"; mode: "create" }
@@ -48,6 +49,7 @@ type DialogState =
  */
 export function EnterprisesPage() {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
   const { hasPermission } = useAuth();
 
   const [page, setPage] = useState(1);
@@ -80,7 +82,7 @@ export function EnterprisesPage() {
     },
     {
       header: t("dashboard.enterprise.plan"),
-      cell: (row) => row.planCode,
+      cell: (row) => planName(row.planCode),
       hideOnMobile: true,
     },
     {

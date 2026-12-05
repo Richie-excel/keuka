@@ -8,6 +8,7 @@ import {
   TenantStatusBadge,
 } from "@/features/subscription/subscription-status-badge";
 import { SubscriptionActions } from "@/features/subscription/subscription-actions";
+import { usePlanLabel } from "./use-plan-label";
 
 /**
  * The headline of the subscription screen: is this company allowed to work
@@ -25,6 +26,7 @@ export function SubscriptionAccessCard({
   canManage: boolean;
 }) {
   const { t } = useTranslation();
+  const planName = usePlanLabel();
   const operational = subscription.operationalAccess;
 
   return (
@@ -49,7 +51,7 @@ export function SubscriptionAccessCard({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-semibold text-cocoa-900">
-                  {subscription.planCode}
+                  {planName(subscription.planCode)}
                 </h2>
                 <span className="inline-flex items-center gap-1 rounded-sm bg-cocoa-100 px-2 py-0.5 text-xs font-medium text-cocoa-700">
                   <CreditCard className="size-3.5" aria-hidden="true" />
