@@ -37,6 +37,9 @@ import { PlatformSubscriptions } from "@/features/subscription/platform-subscrip
 import { TenantStatusBadge } from "@/features/subscription/subscription-status-badge";
 import { formatDateTime } from "@/lib/utils";
 import { usePlanLabel } from "@/features/subscription/use-plan-label";
+import { AuditEventDialog } from "@/features/audit/audit-event-dialog";
+import { eventTypeLabel } from "@/features/audit/audit-labels";
+import type { TFunction } from "i18next";
 
 const FIRST_PAGE: PageParams = { page: 1, size: ADMIN_DASHBOARD_PAGE_SIZE };
 
@@ -58,6 +61,7 @@ type AdminDialog =
  */
 export function AdminDashboard() {
   const { t } = useTranslation();
+  const [auditEvent, setAuditEvent] = useState<AuditEvent | null>(null);
   const planName = usePlanLabel();
   const { user, hasPermission } = useAuth();
   const [dialog, setDialog] = useState<AdminDialog>(null);
@@ -274,9 +278,11 @@ export function AdminDashboard() {
                 columns={auditColumns(t)}
                 rows={audit.data?.content ?? []}
                 rowKey={(item) => item.id}
+                onRowClick={setAuditEvent}
                 emptyTitle={t("audit.emptyTitle")}
                 emptyDescription={t("audit.emptyDescription")}
               />
+              <AuditEventDialog event={auditEvent} onOpenChange={(open) => !open && setAuditEvent(null)} />
             </AdminSection>
           )}
         </div>
@@ -381,10 +387,10 @@ function warehouseColumns(
   ];
 }
 
-function auditColumns(t: (key: string) => string): Column<AuditEvent>[] {
+function auditColumns(t: TFunction): Column<AuditEvent>[] {
   return [
-    { header: t("dashboard.action"), cell: (row) => row.action },
-    { header: t("dashboard.actor"), cell: (row) => row.actorUsername ?? "—" },
+    { header: t("dashboard.action"), cell: (row) => eventTypeLabel(row.eventType, t) },
+    { header: t("dashboard.actor"), cell: (row) => row.actorUsername ?? t("audit.system") },
     {
       header: t("dashboard.date"),
       cell: (row) =>

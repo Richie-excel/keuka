@@ -17,11 +17,14 @@ import Loader from "@/components/loader";
 import { AUDIT_PAGE_SIZE } from "@/constants";
 import type { AuditEvent } from "@/interfaces";
 import { formatDateTime } from "@/lib/utils";
+import { AuditEventDialog } from "./audit-event-dialog";
+import { actionLabel, eventTypeLabel } from "./audit-labels";
 
 export function AuditLogPage() {
   const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState<AuditEvent | null>(null);
   // Searched on the server (the log grows without end), once typing pauses.
   const term = useDebouncedValue(search.trim(), 350);
   const query = useAuditEvents({ page, size: AUDIT_PAGE_SIZE }, undefined, term);
@@ -32,20 +35,19 @@ export function AuditLogPage() {
     setPage(1);
   }
   const columns: Column<AuditEvent>[] = [
-    { header: t("audit.columnWhat"), cell: (event) => event.action },
+    {
+      header: t("audit.columnEventType"),
+      cell: (event) => <span className="font-medium">{eventTypeLabel(event.eventType, t)}</span>,
+    },
+    { header: t("audit.columnWhat"), cell: (event) => actionLabel(event.action, t), hideOnMobile: true },
     {
       header: t("audit.columnWho"),
-      cell: (event) => event.actorUsername ?? event.actorUserId ?? "—",
+      cell: (event) => event.actorUsername ?? t("audit.system"),
     },
     {
       header: t("audit.columnWhen"),
       cell: (event) =>
         formatDateTime(event.createdAt),
-      hideOnMobile: true,
-    },
-    {
-      header: t("audit.columnEventType"),
-      cell: (event) => event.eventType,
       hideOnMobile: true,
     },
   ];
@@ -95,6 +97,7 @@ export function AuditLogPage() {
               columns={columns}
               rows={query.data?.content ?? []}
               rowKey={(event) => event.id}
+              onRowClick={setSelected}
               emptyTitle={t(term ? "audit.noMatchTitle" : "audit.emptyTitle")}
               emptyDescription={
                 term ? t("audit.noMatchDescription", { term }) : t("audit.emptyDescription")
@@ -110,6 +113,7 @@ export function AuditLogPage() {
             )}
           </>
         )}
+        <AuditEventDialog event={selected} onOpenChange={(open) => !open && setSelected(null)} />
       </div>
     </PageSkeleton>
   );
