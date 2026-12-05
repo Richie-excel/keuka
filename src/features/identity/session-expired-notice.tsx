@@ -21,17 +21,17 @@ export function SessionExpiredNotice() {
   return (
     <div
       role="status"
-      className="mb-5 flex items-start gap-2.5 rounded-md bg-amber-100 px-3 py-2.5"
+      className="mb-5 flex items-start gap-2.5 rounded-md bg-warning-subtle px-3 py-2.5"
     >
       <Clock
-        className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+        className="mt-0.5 h-4 w-4 shrink-0 text-warning"
         aria-hidden="true"
       />
       <div className="min-w-0">
-        <p className="text-sm font-medium text-amber-700">
+        <p className="text-sm font-medium text-warning">
           {t("sessionExpired.title")}
         </p>
-        <p className="mt-0.5 text-xs leading-5 text-amber-700">
+        <p className="mt-0.5 text-xs leading-5 text-warning">
           {t("sessionExpired.description")}
         </p>
       </div>

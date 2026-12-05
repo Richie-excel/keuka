@@ -36,7 +36,7 @@ export function DataTable<T>({ columns, rows, rowKey, emptyTitle, emptyDescripti
   return (
     <div className="overflow-hidden rounded-lg border border-cocoa-100">
       <Table>
-        <TableHeader className="bg-cocoa-50 text-xs uppercase tracking-normal text-cocoa-500">
+        <TableHeader className="bg-muted text-xs uppercase tracking-normal text-muted-foreground">
           <TableRow className="hover:bg-transparent">
             {columns.map((col) => (
               <TableHead
@@ -49,11 +49,11 @@ export function DataTable<T>({ columns, rows, rowKey, emptyTitle, emptyDescripti
             {rowActions && <TableHead className="w-12 px-2 py-3 text-right">{actionsLabel}</TableHead>}
           </TableRow>
         </TableHeader>
-        <TableBody className="bg-white/70 dark:bg-transparent">
+        <TableBody className="bg-card/70 dark:bg-transparent">
           {rows.map((row) => (
             <TableRow key={rowKey(row)}   
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={cn('hover:bg-cocoa-50/50', onRowClick && 'cursor-pointer')}
+              className={cn('hover:bg-muted/50', onRowClick && 'cursor-pointer')}
 
             >
               {columns.map((col) => (

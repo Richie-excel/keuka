@@ -209,12 +209,12 @@ export function DeliveryForm({
       </Field>
 
       {partnersError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {partnersError}
         </p>
       )}
       {!partnersLoading && !partnersError && availablePartners.length === 0 && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {t("logistics.form.noPartners")}
         </p>
       )}
@@ -486,7 +486,7 @@ export function DeliveryForm({
       </Field>
 
       {error && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {error}
         </p>
       )}

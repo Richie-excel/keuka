@@ -86,13 +86,13 @@ export function LoginPage() {
       <div className="w-full max-w-sm">
         <form
           onSubmit={onSubmit}
-          className="rounded-xl border border-white/20 bg-white/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-8"
+          className="rounded-xl border border-white/20 bg-card/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-8"
         >
           <AppLogo className="mb-6 py-2" showName={false} />
 
           {sessionExpired && <SessionExpiredNotice />}
 
-          <p className="mb-6 text-center text-sm text-cocoa-500">
+          <p className="mb-6 text-center text-sm text-muted-foreground">
             {t("login.subtitle")}
           </p>
 
@@ -153,7 +153,7 @@ export function LoginPage() {
           {serverError && (
             <p
               role="alert"
-              className="mb-4 rounded-md bg-rust-100 px-3 py-2 text-sm text-rust-700"
+              className="mb-4 rounded-md bg-destructive-subtle px-3 py-2 text-sm text-destructive-text"
             >
               { serverError }
             </p>

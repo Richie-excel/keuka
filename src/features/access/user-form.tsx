@@ -182,7 +182,7 @@ export function UserForm({ user, saving, onCancel, onSave }: UserFormProps) {
   const employees = employeesQuery.data ?? [];
   
   return (
-    <form onSubmit={onSubmit} className="grid gap-1 hide-scrollbar">
+    <form onSubmit={onSubmit} className="grid gap-1">
       {picksEmployee && (
         <Field
           label={t("users.employee")}
@@ -347,13 +347,13 @@ export function UserForm({ user, saving, onCancel, onSave }: UserFormProps) {
       )}
 
       {temporaryPassword ? (
-        <p className="mb-3 flex items-start gap-2 rounded-md bg-cocoa-50 px-3 py-2 text-xs text-cocoa-700">
+        <p className="mb-3 flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-xs text-foreground">
           <KeyRound className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           {t("users.temporaryPasswordNotice")}
         </p>
       ) : (
         !isEdit && (
-          <p className="mb-3 flex items-start gap-2 rounded-md bg-cocoa-50 px-3 py-2 text-xs text-cocoa-700">
+          <p className="mb-3 flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-xs text-foreground">
             <MailCheck
               className="mt-0.5 size-3.5 shrink-0"
               aria-hidden="true"
@@ -364,7 +364,7 @@ export function UserForm({ user, saving, onCancel, onSave }: UserFormProps) {
       )}
 
       <fieldset className="mb-4">
-        <legend className="mb-2 text-sm font-medium text-cocoa-700">
+        <legend className="mb-2 text-sm font-medium text-foreground">
           {t("users.roles")} *
         </legend>
         <Controller
@@ -411,7 +411,7 @@ export function UserForm({ user, saving, onCancel, onSave }: UserFormProps) {
         />
       </fieldset>
       {serverError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {serverError}
         </p>
       )}

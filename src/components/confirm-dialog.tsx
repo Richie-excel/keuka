@@ -76,7 +76,7 @@ export function ConfirmDialog({
                 <Icon
                   className={cn(
                     "size-16 shrink-0",
-                    tone === "destructive" ? "text-destructive" : "text-primary",
+                    tone === "destructive" ? "text-destructive-text" : "text-primary",
                   )}
                   aria-hidden="true"
                 />

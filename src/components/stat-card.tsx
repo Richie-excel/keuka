@@ -12,16 +12,17 @@ interface StatCardProps {
    */
   unit?: string;
   icon: LucideIcon;
-  tone?: "neutral" | "positive" | "pending" | "negative";
+  tone?: "neutral" | "positive" | "pending" | "info" | "negative";
   /** One short plain-language line, e.g. "3 waiting on you". Optional. */
   helper?: string;
 }
 
 const TONE_ICON_CLASSES: Record<NonNullable<StatCardProps["tone"]>, string> = {
-  neutral: "bg-cocoa-100 text-cocoa-700",
-  positive: "bg-pod-100 text-pod-700",
-  pending: "bg-amber-100 text-amber-700",
-  negative: "bg-rust-100 text-rust-700",
+  neutral: "bg-secondary text-foreground",
+  positive: "bg-success-subtle text-success",
+  pending: "bg-warning-subtle text-warning",
+  info: "bg-info-subtle text-info",
+  negative: "bg-destructive-subtle text-destructive-text",
 };
 
 export function StatCard({
@@ -36,8 +37,8 @@ export function StatCard({
     <Card className="p-4 sm:p-5">
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-sm leading-5 text-cocoa-500">{label}</p>
-          <p className="mt-1 text-center text-xs font-semibold leading-tighter tabular-nums text-cocoa-900 sm:text-2xl">
+          <p className="text-sm leading-5 text-muted-foreground">{label}</p>
+          <p className="mt-1 text-center text-xs font-semibold leading-tighter tabular-nums text-foreground sm:text-2xl">
             <span className="text-sm sm:text-xl">{value}</span>
             {unit && (
               <>
@@ -47,7 +48,7 @@ export function StatCard({
             )}
           </p>
           {helper && (
-            <p className="mt-1 wrap-break-word text-xs leading-4 text-cocoa-500">
+            <p className="mt-1 wrap-break-word text-xs leading-4 text-muted-foreground">
               {helper}
             </p>
           )}

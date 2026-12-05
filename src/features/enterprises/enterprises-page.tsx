@@ -135,7 +135,7 @@ export function EnterprisesPage() {
       />
 
       {enterprises.isError ? (
-        <p role="alert" className="py-8 text-center text-sm text-destructive">
+        <p role="alert" className="py-8 text-center text-sm text-destructive-text">
           {enterprises.error.message}
         </p>
       ) : (
@@ -184,12 +184,12 @@ export function EnterprisesPage() {
           <section className="mt-8 space-y-3 border-t border-cocoa-100 pt-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold text-cocoa-900">
+                <h2 className="text-sm font-semibold text-foreground">
                   {selected
                     ? t("enterprises.warehousesFor", { name: selected.displayName })
                     : t("enterprises.warehousesHeading")}
                 </h2>
-                <p className="mt-1 max-w-2xl text-xs text-cocoa-500">
+                <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
                   {t("enterprises.warehousesDescription")}
                 </p>
               </div>
@@ -205,7 +205,7 @@ export function EnterprisesPage() {
             </div>
 
             {!selected ? (
-              <p className="text-sm text-cocoa-500">
+              <p className="text-sm text-muted-foreground">
                 {t("enterprises.selectHint")}
               </p>
             ) : warehouses.isPending ? (
@@ -213,7 +213,7 @@ export function EnterprisesPage() {
                 <Loader className="w-20 h-20"/>
               </div>
             ) : warehouses.isError ? (
-              <p role="alert" className="py-4 text-sm text-destructive">
+              <p role="alert" className="py-4 text-sm text-destructive-text">
                 {warehouses.error.message}
               </p>
             ) : (

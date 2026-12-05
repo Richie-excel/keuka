@@ -46,7 +46,7 @@ export function PaymentDialog({
         </DialogHeader>
         {unpaid.length === 0 ? (
           <>
-            <p className="text-sm text-cocoa-500">{t("payments.allPaidUp")}</p>
+            <p className="text-sm text-muted-foreground">{t("payments.allPaidUp")}</p>
             <DialogFooter>
               <Button
                 type="button"

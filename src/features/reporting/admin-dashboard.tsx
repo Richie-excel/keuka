@@ -333,7 +333,7 @@ function AdminSection({
       </CardHeader>
       <CardContent>
         {error ? (
-          <p role="alert" className="py-4 text-sm text-destructive">
+          <p role="alert" className="py-4 text-sm text-destructive-text">
             {error}
           </p>
         ) : (
@@ -341,7 +341,7 @@ function AdminSection({
         )}
         {link && !error && (
           <Link
-            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-cocoa-700 hover:text-cocoa-900"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-foreground"
             to={link.to}
           >
             {link.label}

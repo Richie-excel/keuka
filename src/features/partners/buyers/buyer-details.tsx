@@ -123,7 +123,7 @@ export function BuyerDetailsPage() {
 
   if (buyerQuery.isError || prefinancesQuery.isError) {
     return (
-      <p role="alert" className="py-8 text-center text-sm text-destructive">
+      <p role="alert" className="py-8 text-center text-sm text-destructive-text">
         {(buyerQuery.error ?? prefinancesQuery.error)?.message}
       </p>
     );
@@ -259,13 +259,13 @@ export function BuyerDetailsPage() {
             <Card className="mt-6">
               <CardHeader>
                 <CardTitle>{t("buyers.history.title")}</CardTitle>
-                <p className="text-xs text-cocoa-500">
+                <p className="text-xs text-muted-foreground">
                   {t("buyers.history.description")}
                 </p>
               </CardHeader>
               <CardContent>
                 {history.isError ? (
-                  <p role="alert" className="text-sm text-destructive">
+                  <p role="alert" className="text-sm text-destructive-text">
                     {history.error.message}
                   </p>
                 ) : (

@@ -237,7 +237,7 @@ export function PartnerForm({
                 <Label
                   key={option}
                   htmlFor={`partner-kind-${option}`}
-                  className="flex cursor-pointer items-center gap-2 rounded-md border border-cocoa-100 px-3 py-2 font-normal has-data-[state=checked]:border-cocoa-500 has-data-[state=checked]:bg-cocoa-50"
+                  className="flex cursor-pointer items-center gap-2 rounded-md border border-cocoa-100 px-3 py-2 font-normal has-data-[state=checked]:border-cocoa-500 has-data-[state=checked]:bg-muted"
                 >
                   <RadioGroupItem
                     id={`partner-kind-${option}`}
@@ -245,12 +245,12 @@ export function PartnerForm({
                   />
                   {option === PartnerKind.COMPANY ? (
                     <Building2
-                      className="size-4 text-cocoa-500"
+                      className="size-4 text-muted-foreground"
                       aria-hidden="true"
                     />
                   ) : (
                     <UserCircle
-                      className="size-4 text-cocoa-500"
+                      className="size-4 text-muted-foreground"
                       aria-hidden="true"
                     />
                   )}
@@ -370,7 +370,7 @@ export function PartnerForm({
         <div className="mb-4">
           <button
             type="button"
-            className="flex items-center gap-1 text-sm font-medium text-cocoa-700 hover:text-cocoa-900"
+            className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-foreground"
             aria-expanded={showIdentifiers}
             onClick={() => setShowIdentifiers((open) => !open)}
           >

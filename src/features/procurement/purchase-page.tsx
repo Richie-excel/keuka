@@ -146,7 +146,7 @@ export function PurchasePage() {
         />
 
         {purchases.isError ? (
-          <p role="alert" className="rounded-md py-4 text-sm text-destructive">
+          <p role="alert" className="rounded-md py-4 text-sm text-destructive-text">
             {purchases.error.message}
           </p>
         ) : (

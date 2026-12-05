@@ -294,7 +294,7 @@ export function PlanForm({
       </div>
 
       {pricePreview && (
-        <p className="rounded-lg border border-cocoa-100 bg-paper px-3 py-2 text-sm text-cocoa-700">
+        <p className="rounded-lg border border-cocoa-100 bg-background px-3 py-2 text-sm text-foreground">
           {t("plans.form.pricePreview", {
             price: pricePreview,
             period: t(`plans.billingPeriodShort.${values.billingPeriod}`),
@@ -305,10 +305,10 @@ export function PlanForm({
       {/* ── What it allows: enforced by the server ─────────────────── */}
       <section className="space-y-2 border-t border-cocoa-100 pt-4">
         <div>
-          <h3 className="text-sm font-semibold text-cocoa-900">
+          <h3 className="text-sm font-semibold text-foreground">
             {t("plans.form.allowsHeading")}
           </h3>
-          <p className="mt-0.5 text-xs text-cocoa-500">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {t("plans.form.allowsDescription")}
           </p>
         </div>
@@ -353,7 +353,7 @@ export function PlanForm({
           </Field>
         </div>
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-cocoa-700">
+          <legend className="mb-2 text-sm font-medium text-foreground">
             {t("plans.form.modules")}
           </legend>
           <Controller
@@ -380,16 +380,16 @@ export function PlanForm({
               </div>
             )}
           />
-          <p className="mt-2 text-xs text-cocoa-500">{t("plans.form.coreAlwaysIncluded")}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("plans.form.coreAlwaysIncluded")}</p>
         </fieldset>
       </section>
 
       <section className="space-y-2 border-t border-cocoa-100 pt-4">
         <div>
-          <h3 className="text-sm font-semibold text-cocoa-900">
+          <h3 className="text-sm font-semibold text-foreground">
             {t("plans.form.featuresHeading")}
           </h3>
-          <p className="mt-0.5 text-xs text-cocoa-500">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {t("plans.form.featuresDescription")}
           </p>
         </div>
@@ -409,10 +409,10 @@ export function PlanForm({
       {/* ── Why it is worth it ────────────────────────────────────── */}
       <section className="space-y-2 border-t border-cocoa-100 pt-4">
         <div>
-          <h3 className="text-sm font-semibold text-cocoa-900">
+          <h3 className="text-sm font-semibold text-foreground">
             {t("plans.form.benefitsHeading")}
           </h3>
-          <p className="mt-0.5 text-xs text-cocoa-500">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {t("plans.form.benefitsDescription")}
           </p>
         </div>
@@ -432,8 +432,8 @@ export function PlanForm({
       {/* ── The French version (the fields above are the English one) ── */}
       <section className="space-y-2 border-t border-cocoa-100 pt-4">
         <div>
-          <h3 className="text-sm font-semibold text-cocoa-900">{t("plans.form.frenchHeading")}</h3>
-          <p className="mt-0.5 text-xs text-cocoa-500">{t("plans.form.frenchDescription")}</p>
+          <h3 className="text-sm font-semibold text-foreground">{t("plans.form.frenchHeading")}</h3>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t("plans.form.frenchDescription")}</p>
         </div>
         <Field label={t("plans.form.nameFr")} htmlFor="plan-name-fr">
           <InputGroup>
@@ -457,7 +457,7 @@ export function PlanForm({
             {...register("descriptionFr")}
           />
         </Field>
-        <p className="text-sm font-medium text-cocoa-700">{t("plans.form.benefitsFr")}</p>
+        <p className="text-sm font-medium text-foreground">{t("plans.form.benefitsFr")}</p>
         <Controller
           control={control}
           name="benefitsFr"
@@ -471,10 +471,10 @@ export function PlanForm({
       <section className="space-y-3 border-t border-cocoa-100 pt-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-cocoa-900">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("plans.form.active")}
             </h3>
-            <p className="mt-0.5 max-w-xl text-xs text-cocoa-500">
+            <p className="mt-0.5 max-w-xl text-xs text-muted-foreground">
               {t("plans.form.activeHint")}
             </p>
           </div>
@@ -514,7 +514,7 @@ export function PlanForm({
       </section>
 
       {serverError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {serverError}
         </p>
       )}

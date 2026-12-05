@@ -81,7 +81,7 @@ export function PaymentPage() {
     {
       header: t("payments.columnPaidTo"),
       cell: (payment) => (
-        <span className="font-medium text-cocoa-900">
+        <span className="font-medium text-foreground">
           {payment.partnerName || "—"}
         </span>
       ),
@@ -92,7 +92,7 @@ export function PaymentPage() {
         payment.purchaseId ? (
           <Link
             to={`/procurement/purchases/${payment.purchaseId}`}
-            className="font-medium text-cocoa-700 hover:underline"
+            className="font-medium text-foreground hover:underline"
           >
             {formatReceiptNo(
               payment.purchaseId,
@@ -184,7 +184,7 @@ export function PaymentPage() {
           />
 
           {payments.isError ? (
-            <p role="alert" className="py-4 text-sm text-destructive">
+            <p role="alert" className="py-4 text-sm text-destructive-text">
               {payments.error.message}
             </p>
           ) : (
@@ -230,7 +230,7 @@ export function PaymentPage() {
           )}
 
           {canCreatePayments && purchases.isError && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-destructive-text">
               {purchases.error.message}
             </p>
           )}
@@ -263,7 +263,7 @@ export function PaymentPage() {
               <Loader className="w-20 h-20" />
             </div>
           ) : detail.isError ? (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-destructive-text">
               {detail.error.message}
             </p>
           ) : detail.data ? (
@@ -278,7 +278,7 @@ export function PaymentPage() {
                   detail.data.purchaseId ? (
                     <Link
                       to={`/procurement/purchases/${detail.data.purchaseId}`}
-                      className="font-medium text-cocoa-700 hover:underline"
+                      className="font-medium text-foreground hover:underline"
                     >
                       {formatReceiptNo(
                         detail.data.purchaseId,
@@ -332,7 +332,7 @@ export function PaymentPage() {
               amount: formatMoney(paymentToDelete?.amount ?? 0),
             })}
             {deleteError && (
-              <span role="alert" className="mt-2 block text-destructive">
+              <span role="alert" className="mt-2 block text-destructive-text">
                 {deleteError}
               </span>
             )}
@@ -355,8 +355,8 @@ export function PaymentPage() {
 function PaymentDetail({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
-      <dt className="text-cocoa-500">{label}</dt>
-      <dd className="mt-1 break-all font-medium text-cocoa-900">{value}</dd>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-1 break-all font-medium text-foreground">{value}</dd>
     </div>
   );
 }

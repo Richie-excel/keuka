@@ -68,12 +68,12 @@ export function DeliveryDetailsDialog({
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-cocoa-50 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted p-3">
               <div className="min-w-0">
-                <p className="truncate font-semibold text-cocoa-900">
+                <p className="truncate font-semibold text-foreground">
                   {partnerName(current.partnerId)}
                 </p>
-                <p className="truncate text-sm text-cocoa-500">{current.destination}</p>
+                <p className="truncate text-sm text-muted-foreground">{current.destination}</p>
               </div>
               {status && (
                 <StatusBadge
@@ -114,14 +114,14 @@ export function DeliveryDetailsDialog({
 
             {current.notes && (
               <Section title={t("logistics.form.notes")}>
-                <p className="text-sm whitespace-pre-line text-cocoa-900 sm:col-span-2">
+                <p className="text-sm whitespace-pre-line text-foreground sm:col-span-2">
                   {current.notes}
                 </p>
               </Section>
             )}
 
             {(error || detail.isError) && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive-text">
                 {error ?? detail.error?.message}
               </p>
             )}
@@ -157,7 +157,7 @@ export function DeliveryDetailsDialog({
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h3 className="text-xs font-semibold tracking-wide text-cocoa-500 uppercase">
+      <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
         {title}
       </h3>
       <dl className="grid gap-3 text-sm sm:grid-cols-2">{children}</dl>
@@ -168,8 +168,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Detail({ label, value }: { label: string; value?: string }) {
   return (
     <div>
-      <dt className="text-cocoa-500">{label}</dt>
-      <dd className="mt-0.5 font-medium break-words text-cocoa-900">{value || "—"}</dd>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 font-medium break-words text-foreground">{value || "—"}</dd>
     </div>
   );
 }

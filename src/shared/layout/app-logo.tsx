@@ -17,7 +17,7 @@ export function AppLogo({ className, showName = true }: AppLogoProps) {
         <AvatarImage src={APP_ICON_URL} alt={t('appName')} className="size-full object-cover" />
         <AvatarFallback className="bg-cocoa-700 text-2xl font-bold text-white">K</AvatarFallback>
       </Avatar>
-      {showName && <p className="mt-3 font-semibold text-cocoa-900">{t('appName')}</p>}
+      {showName && <p className="mt-3 font-semibold text-foreground">{t('appName')}</p>}
     </div>
   )
 }

@@ -86,7 +86,7 @@ export function ChangePasswordPage() {
       />
 
       {user?.mustChangePassword && (
-        <p role="alert" className="mb-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p role="alert" className="mb-4 rounded-md bg-warning-subtle px-3 py-2 text-sm text-warning">
           {t("changePassword.mustChangeNotice")}
         </p>
       )}
@@ -182,7 +182,7 @@ export function ChangePasswordPage() {
               </Field>
             </div>
 
-            <p className="mb-2 text-xs font-medium text-cocoa-700">
+            <p className="mb-2 text-xs font-medium text-foreground">
               {t("changePassword.requirementsLabel")}
             </p>
             <PasswordRequirements value={newPassword} id={REQUIREMENTS_ID} />
@@ -190,7 +190,7 @@ export function ChangePasswordPage() {
             {serverError && (
               <p
                 role="alert"
-                className="mb-4 rounded-md bg-rust-100 px-3 py-2 text-sm text-rust-700"
+                className="mb-4 rounded-md bg-destructive-subtle px-3 py-2 text-sm text-destructive-text"
               >
                 {serverError}
               </p>

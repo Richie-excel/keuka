@@ -45,9 +45,9 @@ export function PermissionMatrix({ selected, onChange }: PermissionMatrixProps) 
         return (
           <details
             key={group.module}
-            className="group rounded-lg border border-cocoa-100 bg-white"
+            className="group rounded-lg border border-cocoa-100 bg-card"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-cocoa-900 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
               <span className="flex items-center gap-3">
                 {editable && (
                   <Checkbox
@@ -62,7 +62,7 @@ export function PermissionMatrix({ selected, onChange }: PermissionMatrixProps) 
                 )}
                 <span>{moduleLabel(group.module)}</span>
               </span>
-              <span className="flex items-center gap-2 text-xs font-normal text-cocoa-500">
+              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
                 {count} / {keys.length}
                 <ChevronDown
                   className="size-4 transition-transform group-open:rotate-180"
@@ -76,7 +76,7 @@ export function PermissionMatrix({ selected, onChange }: PermissionMatrixProps) 
                 return (
                   <li key={key}>
                     <Label
-                      className={`flex items-center gap-2 text-sm font-normal text-cocoa-900 ${
+                      className={`flex items-center gap-2 text-sm font-normal text-foreground ${
                         editable ? "cursor-pointer" : ""
                       }`}
                     >

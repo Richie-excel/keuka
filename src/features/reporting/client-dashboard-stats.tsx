@@ -15,7 +15,7 @@ export interface StatTile {
   value: string;
   icon: LucideIcon;
   unit?: string;
-  tone?: "neutral" | "positive" | "pending" | "negative";
+  tone?: "neutral" | "positive" | "pending" | "info" | "negative";
   helper?: string;
 }
 

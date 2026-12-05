@@ -32,8 +32,8 @@ function initialsOf(fullName: string): string {
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <dt className="text-sm text-cocoa-500">{label}</dt>
-      <dd className="text-sm font-medium text-cocoa-900 sm:text-right">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="text-sm font-medium text-foreground sm:text-right">
         {children}
       </dd>
     </div>
@@ -81,10 +81,10 @@ export function ProfilePage() {
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-base font-semibold text-cocoa-900">
+              <p className="truncate text-base font-semibold text-foreground">
                 {user.fullName}
               </p>
-              <p className="truncate text-sm text-cocoa-500">@{user.username}</p>
+              <p className="truncate text-sm text-muted-foreground">@{user.username}</p>
             </div>
             <Badge variant={user.active ? "secondary" : "destructive"}>
               {t(user.active ? "users.active" : "users.inactive")}
@@ -98,7 +98,7 @@ export function ProfilePage() {
             </DetailRow>
             <DetailRow label={t("profile.email")}>
               <span className="inline-flex items-center gap-1.5 sm:justify-end">
-                <Mail className="size-3.5 text-cocoa-300" aria-hidden="true" />
+                <Mail className="size-3.5 text-muted-foreground" aria-hidden="true" />
                 {user.email}
               </span>
             </DetailRow>

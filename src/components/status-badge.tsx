@@ -1,12 +1,13 @@
 import { cn } from '@/lib/utils'
 
-export type StatusTone = 'positive' | 'pending' | 'negative' | 'neutral'
+export type StatusTone = 'positive' | 'pending' | 'info' | 'negative' | 'neutral'
 
 const TONE_CLASSES: Record<StatusTone, string> = {
-  positive: 'bg-pod-100 text-pod-700',
-  pending: 'bg-amber-100 text-amber-700',
-  negative: 'bg-rust-100 text-rust-700',
-  neutral: 'bg-cocoa-100 text-cocoa-700',
+  positive: 'bg-success-subtle text-success',
+  pending: 'bg-warning-subtle text-warning',
+  info: 'bg-info-subtle text-info',
+  negative: 'bg-destructive-subtle text-destructive-text',
+  neutral: 'bg-secondary text-foreground',
 }
 
 /**

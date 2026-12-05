@@ -51,18 +51,18 @@ function PriceChange({
   const Icon = isRise ? TrendingUp : TrendingDown;
 
   return (
-    <div className="mt-2 rounded-lg border border-cocoa-100 bg-paper px-3 py-2 text-sm">
-      <p className="text-cocoa-600">
+    <div className="mt-2 rounded-lg border border-cocoa-100 bg-background px-3 py-2 text-sm">
+      <p className="text-muted-foreground">
         {t("pricing.currentPrice", {
           price: formatMoney(currentPrice.pricePerKg),
         })}
       </p>
       {delta === 0 ? (
-        <p className="mt-1 text-cocoa-500">{t("pricing.changeSame")}</p>
+        <p className="mt-1 text-muted-foreground">{t("pricing.changeSame")}</p>
       ) : (
         <p
           className={`mt-1 flex items-center gap-1.5 font-medium ${
-            isRise ? "text-rust-700" : "text-cocoa-700"
+            isRise ? "text-destructive-text" : "text-foreground"
           }`}
         >
           <Icon className="size-4 shrink-0" aria-hidden="true" />

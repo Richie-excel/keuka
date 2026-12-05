@@ -114,7 +114,7 @@ export function PermissionsPage() {
       />
 
       {usersQuery.isError || rolesQuery.isError ? (
-        <p role="alert" className="py-8 text-center text-sm text-destructive">
+        <p role="alert" className="py-8 text-center text-sm text-destructive-text">
           {(usersQuery.error ?? rolesQuery.error)?.message}
         </p>
       ) : (
@@ -142,7 +142,7 @@ export function PermissionsPage() {
           </Field>
 
           {!selectedUser ? (
-            <p className="text-sm text-cocoa-500">
+            <p className="text-sm text-muted-foreground">
               {t("permissions.chooseUserHint", {
                 defaultValue: "Choose a user to manage their access.",
               })}
@@ -150,7 +150,7 @@ export function PermissionsPage() {
           ) : (
             <>
               <fieldset>
-                <legend className="mb-2 text-sm font-medium text-cocoa-700">
+                <legend className="mb-2 text-sm font-medium text-foreground">
                   {t("permissions.roles")}
                 </legend>
                 <Controller
@@ -183,7 +183,7 @@ export function PermissionsPage() {
                           />
                           <span>
                             <RoleBadge role={option.name} />
-                            <span className="block text-xs text-cocoa-500">
+                            <span className="block text-xs text-muted-foreground">
                               {describeRole(option, t)}
                             </span>
                           </span>
@@ -200,7 +200,7 @@ export function PermissionsPage() {
               </fieldset>
 
               {serverError && (
-                <p role="alert" className="text-sm text-destructive">
+                <p role="alert" className="text-sm text-destructive-text">
                   {serverError}
                 </p>
               )}
@@ -224,10 +224,10 @@ export function PermissionsPage() {
 
               <section className="space-y-3 border-t border-cocoa-100 pt-6">
                 <div>
-                  <h2 className="text-sm font-semibold text-cocoa-900">
+                  <h2 className="text-sm font-semibold text-foreground">
                     {t("permissions.permissions")}
                   </h2>
-                  <p className="mt-1 text-xs text-cocoa-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {t("permissions.viaRolesNotice", {
                       defaultValue:
                         "Permissions come from roles, so they are read-only here. Change the roles above, or edit a role on the Roles page.",

@@ -89,7 +89,7 @@ export function PricingPage() {
       )}
 
       {query.isError ? (
-        <p role="alert" className="py-8 text-center text-sm text-destructive">
+        <p role="alert" className="py-8 text-center text-sm text-destructive-text">
           {listError}
         </p>
       ) : (

@@ -14,7 +14,7 @@ export function ReportMarkdown({ content }: { content: string }) {
   const flushBullets = () => {
     if (bullets.length === 0) return;
     blocks.push(
-      <ul key={blocks.length} className="mb-3 list-disc space-y-1 pl-5 text-cocoa-800">
+      <ul key={blocks.length} className="mb-3 list-disc space-y-1 pl-5 text-foreground">
         {bullets.map((item, index) => (
           <li key={index}>{inline(item)}</li>
         ))}
@@ -25,7 +25,7 @@ export function ReportMarkdown({ content }: { content: string }) {
   const flushParagraph = () => {
     if (paragraph.length === 0) return;
     blocks.push(
-      <p key={blocks.length} className="mb-3 text-cocoa-800">
+      <p key={blocks.length} className="mb-3 text-foreground">
         {inline(paragraph.join(" "))}
       </p>,
     );
@@ -40,7 +40,7 @@ export function ReportMarkdown({ content }: { content: string }) {
       flushBullets();
       flushParagraph();
       blocks.push(
-        <h3 key={blocks.length} className="mb-2 mt-4 text-sm font-semibold uppercase tracking-wide text-cocoa-600 first:mt-0">
+        <h3 key={blocks.length} className="mb-2 mt-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground first:mt-0">
           {inline(heading[1].replace(/\*\*/g, ""))}
         </h3>,
       );
@@ -65,7 +65,7 @@ export function ReportMarkdown({ content }: { content: string }) {
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
     part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
-      <strong key={index} className="font-semibold text-cocoa-900">
+      <strong key={index} className="font-semibold text-foreground">
         {part.slice(2, -2)}
       </strong>
     ) : (

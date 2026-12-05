@@ -88,7 +88,7 @@ export function PrefinanceForm({
   return (
     <form onSubmit={onSubmit} className="grid gap-2">
       {carriedOver > 0 && (
-        <div role="status" className="mb-1 rounded-md bg-amber-100 px-3 py-2 text-xs text-amber-700">
+        <div role="status" className="mb-1 rounded-md bg-warning-subtle px-3 py-2 text-xs text-warning">
           <p>{t("buyers.balance.carriedOver", { amount: formatMoney(carriedOver) })}</p>
           <p className="mt-1 font-semibold">
             {t("buyers.balance.totalAfter", { amount: formatMoney(carriedOver + newAdvance) })}
@@ -171,7 +171,7 @@ export function PrefinanceForm({
       <p
         role="status"
         className={`flex items-start gap-2 rounded-md px-3 py-2 text-xs ${
-          till && !exceedsTill ? "bg-pod-100 text-pod-700" : "bg-amber-100 text-amber-700"
+          till && !exceedsTill ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning"
         }`}
       >
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />

@@ -42,7 +42,7 @@ export function PurchaseDetailsPage() {
 
   if (purchaseQuery.isError) {
     return (
-      <p role="alert" className="py-8 text-center text-sm text-destructive">
+      <p role="alert" className="py-8 text-center text-sm text-destructive-text">
         {purchaseQuery.error.message}
       </p>
     );
@@ -94,7 +94,7 @@ export function PurchaseDetailsPage() {
           return purchase?.buyerId ? (
             <Link
               to={prefinanceDetailsPath(purchase.buyerId, prefinanceId)}
-              className="inline-flex items-center gap-1 font-medium text-cocoa-700 hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-foreground hover:underline"
             >
               {t("purchases.details.openPrefinance")}
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function PurchaseDetailsPage() {
           return (
             <Link
               to={partnerAccountPath(purchase.farmerId)}
-              className="inline-flex items-center gap-1 font-medium text-cocoa-700 hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-foreground hover:underline"
             >
               {t("purchases.details.openLoans")}
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -130,7 +130,7 @@ export function PurchaseDetailsPage() {
       <div className="max-w-5xl space-y-6">
         <Link
           to="/procurement/purchases"
-          className="inline-flex items-center gap-1 text-sm text-cocoa-600 hover:text-cocoa-900"
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           {t("purchases.details.back")}
@@ -165,7 +165,7 @@ export function PurchaseDetailsPage() {
                   {isBuyer && purchase?.buyerId ? (
                     <Link
                       to={buyerDetailsPath(purchase.buyerId)}
-                      className="inline-flex items-center gap-1 text-cocoa-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-foreground hover:underline"
                     >
                       {partner?.name ?? "—"}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -215,7 +215,7 @@ export function PurchaseDetailsPage() {
               {t("purchases.details.deliveries", { count: deliveryLines.length })}
             </CardTitle>
             {deliveryLines.length > 1 && (
-              <p className="text-xs text-cocoa-500">{t("purchases.details.deliveriesHint")}</p>
+              <p className="text-xs text-muted-foreground">{t("purchases.details.deliveriesHint")}</p>
             )}
           </CardHeader>
           <CardContent>
@@ -237,7 +237,7 @@ export function PurchaseDetailsPage() {
             )}
           </CardHeader>
           <CardContent className="space-y-4">
-            <dl className="divide-y divide-cocoa-100 rounded-lg bg-cocoa-50 px-4">
+            <dl className="divide-y divide-cocoa-100 rounded-lg bg-muted px-4">
               <Row
                 label={t(agreedPrice ? "documents.receipt.agreedPrice" : "documents.receipt.unitPrice")}
               >
@@ -258,11 +258,11 @@ export function PurchaseDetailsPage() {
 
             {canReadPayments && (
               <div>
-                <h3 className="mb-2 text-sm font-semibold text-cocoa-900">
+                <h3 className="mb-2 text-sm font-semibold text-foreground">
                   {t("purchases.details.paymentHistory")}
                 </h3>
                 {paymentsQuery.isError ? (
-                  <p role="alert" className="text-sm text-destructive">
+                  <p role="alert" className="text-sm text-destructive-text">
                     {paymentsQuery.error.message}
                   </p>
                 ) : (
@@ -285,7 +285,7 @@ export function PurchaseDetailsPage() {
               <CardTitle>{t("purchases.details.notes")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm whitespace-pre-line text-cocoa-900">{purchase.notes}</p>
+              <p className="text-sm whitespace-pre-line text-foreground">{purchase.notes}</p>
             </CardContent>
           </Card>
         )}
@@ -305,8 +305,8 @@ function Row({
 }) {
   return (
     <div className="flex items-center justify-between gap-4 py-2.5 text-sm">
-      <dt className="text-cocoa-500">{label}</dt>
-      <dd className={`text-right ${strong ? "font-semibold text-cocoa-900" : "font-medium text-cocoa-900"}`}>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className={`text-right ${strong ? "font-semibold text-foreground" : "font-medium text-foreground"}`}>
         {children}
       </dd>
     </div>

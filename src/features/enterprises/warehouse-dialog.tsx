@@ -312,7 +312,7 @@ function WarehouseForm({
         </InputGroup>
       </Field>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {error.message}
         </p>
       )}

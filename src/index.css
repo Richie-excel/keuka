@@ -31,24 +31,57 @@
   --color-cocoa-700: #5c3423;
   --color-cocoa-900: #34190f;
 
-  /* Pod green — secondary. Reserved for positive/confirmed states
-     (settled, reconciled, paid) — never decorative. */
-  --color-pod-100: #dfe8d8;
-  --color-pod-500: #4c6b3f;
-  --color-pod-700: #35492c;
+  /* Status colours sit well apart from the brown brand, so an error never
+     looks like a button. Each has one job. The shade names the app already
+     uses (100 / 500 / 700) are kept, so no class loses its colour. */
 
-  /* Amber — pending/outstanding states (unpaid payable, open prefinance). */
-  --color-amber-100: #f6e8c8;
-  --color-amber-500: #b9822f;
-  --color-amber-700: #8a5f1f;
+  /* Pod green — success only: settled, reconciled, paid. */
+  --color-pod-50: #e5f1e8;
+  --color-pod-100: #cfe5d6;
+  --color-pod-300: #6cc08b;
+  --color-pod-500: #2e7a4b;
+  --color-pod-600: #2e7a4b;
+  --color-pod-700: #25683f;
+  --color-pod-800: #1d5232;
 
-  /* Rust — errors/discrepancies (reconciliation mismatch, failed sync). */
-  --color-rust-100: #f3ddd6;
-  --color-rust-500: #a8462e;
-  --color-rust-700: #7c3120;
+  /* Amber — pending only: money still owed, open prefinance, draft payroll.
+     The whole scale is ours: overriding only some shades would mix our amber
+     with Tailwind's (a different hue) wherever amber-200 or amber-800 is used. */
+  --color-amber-50: #fcf1db;
+  --color-amber-100: #f8e3b8;
+  --color-amber-200: #f1cd85;
+  --color-amber-300: #e8b24e;
+  --color-amber-400: #d99a2a;
+  --color-amber-500: #c98a1a;
+  --color-amber-600: #b57810;
+  --color-amber-700: #94590a;
+  --color-amber-800: #774708;
+  --color-amber-900: #5c3707;
+  --color-amber-950: #352004;
+
+  /* Rust — errors and discrepancies only: mismatch, failed sync, rejected. */
+  --color-rust-50: #fce6e3;
+  --color-rust-100: #f8d0ca;
+  --color-rust-300: #f08070;
+  --color-rust-500: #c0352b;
+  --color-rust-600: #c0352b;
+  --color-rust-700: #a52b22;
+  --color-rust-800: #8c2219;
+
+  /* River blue — in progress / information: in transit, trial, awaiting
+     someone. Neutral, so it never reads as good or bad. */
+  --color-river-50: #e4eff7;
+  --color-river-100: #c9dfef;
+  --color-river-300: #7ab3de;
+  --color-river-600: #2b6f9e;
+  --color-river-700: #22608c;
+  --color-river-800: #1b4b6e;
+
+  /* Plum — charts only, the fifth series. */
+  --color-plum-300: #c58bb6;
+  --color-plum-600: #7b4b6e;
 
   --color-paper: #f6f4ef;
-  --color-ink: #241f1a;
 }
 
 /*
@@ -56,6 +89,21 @@
  */
 @theme inline {
   --font-heading: var(--font-sans);
+
+  /* Status colours by meaning: components write bg-success-subtle text-success
+     and never pick a palette shade by hand. */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-text: var(--destructive-text);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -107,7 +155,7 @@
  * palette automatically instead of shadcn's own gray defaults.
  */
 :root {
-  /* All ordinary text: black in light mode, white in dark (see the end of this file). */
+  /* Main text: black in light mode, white in dark. */
   --text: #000000;
   --background: var(--color-paper);
   --foreground: var(--text);
@@ -125,21 +173,42 @@
   --secondary-foreground: var(--text);
 
   --muted: var(--color-cocoa-50);
-  --muted-foreground: var(--text);
+  /* Secondary text (placeholders, hints, dates): quieter than what people type, ~7:1. */
+  --muted-foreground: #5f5148;
 
   --accent: var(--color-cocoa-50);
   --accent-foreground: var(--text);
 
-  --destructive: #ff0000;
+  /* Fills take white text (5.2:1 or more); the -text / plain tokens read on
+     the matching -subtle background (4.5:1 or more). */
+  --destructive: var(--color-rust-600);
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: var(--color-rust-50);
+  --destructive-text: var(--color-rust-600);
+
+  --success: var(--color-pod-600);
+  --success-foreground: #ffffff;
+  --success-subtle: var(--color-pod-50);
+
+  --warning: var(--color-amber-700);
+  --warning-foreground: #ffffff;
+  --warning-subtle: var(--color-amber-50);
+
+  --info: var(--color-river-700);
+  --info-foreground: #ffffff;
+  --info-subtle: var(--color-river-50);
+
   --border: var(--color-cocoa-100);
-  --input: var(--color-cocoa-300);
+  /* Field outlines must reach 3:1 so people can see where to type. */
+  --input: #a87656;
   --ring: var(--color-cocoa-500);
 
+  /* Five distinct hues, not five browns, so series stay tellable apart. */
   --chart-1: var(--color-cocoa-500);
-  --chart-2: var(--color-pod-500);
-  --chart-3: var(--color-amber-500);
-  --chart-4: var(--color-rust-500);
-  --chart-5: var(--color-cocoa-300);
+  --chart-2: var(--color-pod-600);
+  --chart-3: var(--color-amber-600);
+  --chart-4: var(--color-river-600);
+  --chart-5: var(--color-plum-600);
 
   --radius: 0.75rem;
 
@@ -159,7 +228,7 @@
  * `dark` class on <html>; see main.tsx).
  */
 .dark {
-  /* All ordinary text: black in light mode, white in dark (see the end of this file). */
+  /* Main text: black in light mode, white in dark. */
   --text: #ffffff;
   --background: #1c130c;
   --foreground: var(--text);
@@ -177,21 +246,38 @@
   --secondary-foreground: var(--text);
 
   --muted: #33241a;
-  --muted-foreground: var(--text);
+  --muted-foreground: #c4b5a8;
 
   --accent: #3a2a1e;
   --accent-foreground: var(--text);
 
-  --destructive: #ff0000;
+  /* Buttons keep the strong fill; text on cards uses the lighter -300 tones. */
+  --destructive: var(--color-rust-600);
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: color-mix(in oklab, var(--color-rust-300) 16%, transparent);
+  --destructive-text: var(--color-rust-300);
+
+  --success: var(--color-pod-300);
+  --success-foreground: #0f2a19;
+  --success-subtle: color-mix(in oklab, var(--color-pod-300) 16%, transparent);
+
+  --warning: var(--color-amber-300);
+  --warning-foreground: #2e1c03;
+  --warning-subtle: color-mix(in oklab, var(--color-amber-300) 16%, transparent);
+
+  --info: var(--color-river-300);
+  --info-foreground: #0c2335;
+  --info-subtle: color-mix(in oklab, var(--color-river-300) 16%, transparent);
+
   --border: color-mix(in oklab, white 10%, transparent);
-  --input: color-mix(in oklab, white 15%, transparent);
+  --input: color-mix(in oklab, white 30%, transparent);
   --ring: var(--color-cocoa-300);
 
   --chart-1: var(--color-cocoa-300);
-  --chart-2: var(--color-pod-500);
-  --chart-3: var(--color-amber-500);
-  --chart-4: #c65f42;
-  --chart-5: var(--color-cocoa-500);
+  --chart-2: var(--color-pod-300);
+  --chart-3: var(--color-amber-300);
+  --chart-4: var(--color-river-300);
+  --chart-5: var(--color-plum-300);
 
   --sidebar: #201510;
   --sidebar-foreground: var(--text);
@@ -206,12 +292,17 @@
 /*
  ---break---
  */
-.hide-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
+/* Scrollbars stay visible (long ledgers must show there is more), thin and in theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text) 25%, transparent) transparent;
 }
-html::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
+/* Only for small horizontal strips (tabs, chips), never for content. */
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 @layer base {
   * {
@@ -222,6 +313,11 @@ html::-webkit-scrollbar {
   }
   html {
     @apply font-sans;
+  }
+  /* Digits line up in columns of amounts and weights. */
+  table,
+  [data-slot="table"] {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -276,7 +372,8 @@ html::-webkit-scrollbar {
 }
 
 .ai-glow {
-  animation: ai-glow 2.4s ease-in-out infinite;
+  animation: ai-glow 2.4s ease-in-out 3;
+  box-shadow: 0 0 14px 2px color-mix(in oklab, var(--primary) 35%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,51 +389,19 @@ html::-webkit-scrollbar {
  * dialogs and menus open in portals outside this wrapper and stay solid.
  */
 .glass-app {
-  --card: rgb(255 255 255 / 0.8);
-  --sidebar: rgb(255 255 255 / 0.74);
+  --card: rgb(255 255 255 / 0.88);
+  --sidebar: rgb(255 255 255 / 0.84);
 }
 .dark .glass-app {
-  --card: rgb(42 28 19 / 0.72);
-  --sidebar: rgb(42 28 19 / 0.62);
+  --card: rgb(42 28 19 / 0.84);
+  --sidebar: rgb(42 28 19 / 0.78);
 }
 .glass-app [data-slot="card"],
 .glass-app [data-slot="page-header"],
 .glass-app [data-sidebar="sidebar"] {
-  backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.2);
 }
 .glass-app [data-slot="card"],
 .glass-app [data-slot="page-header"] {
   box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.35);
-}
-
-/*
- * Text has two colours: black in light mode, white in dark mode (--text).
- * The theme tokens above already follow it; this also catches the brand
- * text colours written straight into components (text-cocoa-500…).
- * Light panels hard-coded white or cream turn into cards in dark mode, so
- * white text never lands on white. Areas with their own fixed design (the
- * home and offers pages over their photos, printed documents) opt out with
- * `data-fixed-colors`. Coloured status text (red errors, badges) and button
- * text keep their colours.
- */
-:where(:not([data-fixed-colors], [data-fixed-colors] *)):is(
-    [class*="text-cocoa-"],
-    [class*="text-stone-"],
-    [class*="text-slate-"],
-    [class*="text-gray-"]
-  ) {
-  color: var(--text) !important;
-}
-.dark :where(:not([data-fixed-colors], [data-fixed-colors] *)):is(
-    [class~="bg-white"],
-    [class~="bg-white/60"],
-    [class~="bg-white/70"],
-    [class~="bg-white/80"],
-    [class~="bg-white/90"],
-    [class~="bg-white/95"],
-    [class~="bg-paper"],
-    [class~="bg-cocoa-50"],
-    [class~="bg-cocoa-100"]
-  ) {
-  background-color: var(--card) !important;
 }

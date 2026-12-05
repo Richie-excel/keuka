@@ -20,11 +20,11 @@ export function ReportRow({ label, value, divided, emphasis, suffix }: ReportRow
         divided && "border-b border-cocoa-100",
       )}
     >
-      <span className="text-cocoa-500">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <div className="flex items-center gap-2">
         <span
           className={cn(
-            "font-medium text-cocoa-900",
+            "font-medium text-foreground",
             emphasis && "text-base",
           )}
         >

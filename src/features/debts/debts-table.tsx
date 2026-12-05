@@ -80,7 +80,7 @@ export function DebtsTable({ partnerId }: { partnerId?: string }) {
 
   if (debts.isError) {
     return (
-      <p role="alert" className="text-sm text-destructive">
+      <p role="alert" className="text-sm text-destructive-text">
         {debts.error.message}
       </p>
     );
@@ -147,7 +147,7 @@ function DebtDetailsDialog({ id, onOpenChange }: { id: string | null; onOpenChan
           </DialogDescription>
         </DialogHeader>
         {debt.isError && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-sm text-destructive-text">
             {debt.error.message}
           </p>
         )}

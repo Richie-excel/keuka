@@ -12,9 +12,9 @@ interface Stage {
 }
 
 const DOT_TONE: Record<StageTone, string> = {
-  positive: "bg-pod-500",
+  positive: "bg-success",
   neutral: "bg-cocoa-300",
-  negative: "bg-rust-500",
+  negative: "bg-destructive",
 };
 
 /**
@@ -64,7 +64,7 @@ export function SubscriptionTimeline({
 
   return (
     <div>
-      <h2 className="text-sm font-semibold text-cocoa-900">
+      <h2 className="text-sm font-semibold text-foreground">
         {t("subscription.timelineHeading")}
       </h2>
       <ol className="mt-4 space-y-5">
@@ -75,7 +75,7 @@ export function SubscriptionTimeline({
               {!isLast && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-[0.3125rem] top-4 h-full w-px bg-cocoa-100"
+                  className="absolute left-[0.3125rem] top-4 h-full w-px bg-secondary"
                 />
               )}
               <span
@@ -85,10 +85,10 @@ export function SubscriptionTimeline({
                   DOT_TONE[stage.tone],
                 )}
               />
-              <p className="text-xs uppercase tracking-wide text-cocoa-500">
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
                 {stage.label}
               </p>
-              <p className="mt-0.5 text-sm font-medium text-cocoa-900">
+              <p className="mt-0.5 text-sm font-medium text-foreground">
                 {stage.value}
               </p>
             </li>

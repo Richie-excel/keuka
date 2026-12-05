@@ -74,7 +74,7 @@ export function TableRowActions({
       label: labels.delete,
       icon: userEnabled ? Trash2 : UserRoundCheck,
       onClick: onDelete,
-      className: `${ userEnabled ? "text-destructive hover:bg-destructive/10" : "text-primary hover:bg-primary/10"}`,
+      className: `${ userEnabled ? "text-destructive-text hover:bg-destructive/10" : "text-primary hover:bg-primary/10"}`,
     });
   actions.push(
     ...extraActions

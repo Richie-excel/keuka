@@ -12,7 +12,7 @@ export function LanguageSwitcher() {
   const { t, i18n } = useTranslation()
 
   return (
-    <div role="group" aria-label={t('nav.language')} className="inline-flex items-center gap-0.5 rounded-xl border border-cocoa-100 bg-cocoa-50 p-0.5 dark:border-white/10 dark:bg-white/5">
+    <div role="group" aria-label={t('nav.language')} className="inline-flex items-center gap-0.5 rounded-xl border border-cocoa-100 bg-muted p-0.5 dark:border-white/10 dark:bg-white/5">
       {(['fr', 'en'] as const).map((lng) => (
         <Button
           key={lng}

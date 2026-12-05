@@ -138,7 +138,7 @@ export function TillPage() {
       cell: (s) => (
         <StatusBadge
           label={t(`till.status.${s.status}`)}
-          tone={s.status === CashSessionStatus.OPEN ? "pending" : "neutral"}
+          tone={s.status === CashSessionStatus.OPEN ? "info" : "neutral"}
         />
       ),
     },
@@ -165,9 +165,9 @@ export function TillPage() {
           <span
             className={
               s.variance < 0
-                ? "text-destructive"
+                ? "text-destructive-text"
                 : s.variance > 0
-                  ? "text-pod-700"
+                  ? "text-success"
                   : ""
             }
           >
@@ -281,7 +281,7 @@ export function TillPage() {
           />
 
           {current.isError ? (
-            <p role="alert" className="py-4 text-sm text-destructive">
+            <p role="alert" className="py-4 text-sm text-destructive-text">
               {current.error.message}
             </p>
           ) : !till ? (
@@ -377,7 +377,7 @@ export function TillPage() {
             </CardHeader>
             <CardContent className="pt-0">
               {history.isError ? (
-                <p role="alert" className="py-4 text-sm text-destructive">
+                <p role="alert" className="py-4 text-sm text-destructive-text">
                   {history.error.message}
                 </p>
               ) : (
@@ -439,24 +439,24 @@ export function TillPage() {
                   ? undefined
                   : counted - till.availableBalance;
               return (
-                <div className="mb-4 space-y-1 rounded-lg bg-cocoa-50 p-3 text-sm">
+                <div className="mb-4 space-y-1 rounded-lg bg-muted p-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-cocoa-500">
+                    <span className="text-muted-foreground">
                       {t("till.expectedClosing")}
                     </span>
-                    <span className="font-medium text-cocoa-900">
+                    <span className="font-medium text-foreground">
                       {formatMoney(till.availableBalance)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-cocoa-500">{t("till.variance")}</span>
+                    <span className="text-muted-foreground">{t("till.variance")}</span>
                     <span
                       className={`font-semibold ${
                         variance === undefined || variance === 0
-                          ? "text-cocoa-900"
+                          ? "text-foreground"
                           : variance < 0
-                            ? "text-destructive"
-                            : "text-pod-700"
+                            ? "text-destructive-text"
+                            : "text-success"
                       }`}
                     >
                       {variance === undefined

@@ -98,7 +98,7 @@ export function AnalysisPage() {
           />
 
           {snapshot.isError ? (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-destructive-text">
               {snapshotError}
             </p>
           ) : (
@@ -108,18 +108,18 @@ export function AnalysisPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Sparkles className="size-4 text-cocoa-600" aria-hidden="true" />
+                <Sparkles className="size-4 text-muted-foreground" aria-hidden="true" />
                 {t("analysis.report.title")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {generate.isPending && (
-                <p role="status" className="rounded-md bg-cocoa-50 px-3 py-2 text-sm text-cocoa-700">
+                <p role="status" className="rounded-md bg-muted px-3 py-2 text-sm text-foreground">
                   {t("analysis.report.writing")}
                 </p>
               )}
               {generate.isError && (
-                <p role="alert" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                <p role="alert" className="rounded-md bg-warning-subtle px-3 py-2 text-sm text-warning">
                   {generateError}
                 </p>
               )}
@@ -127,7 +127,7 @@ export function AnalysisPage() {
               {report ? (
                 <>
                   <ReportMarkdown content={report.content} />
-                  <p className="border-t border-cocoa-100 pt-3 text-xs text-cocoa-500">
+                  <p className="border-t border-cocoa-100 pt-3 text-xs text-muted-foreground">
                     {t("analysis.report.meta", {
                       model: report.model,
                       date: formatDateTime(report.generatedAt),
@@ -135,7 +135,7 @@ export function AnalysisPage() {
                       to: formatDate(report.periodTo),
                     })}
                   </p>
-                  <p className="flex items-start gap-2 text-xs text-cocoa-500">
+                  <p className="flex items-start gap-2 text-xs text-muted-foreground">
                     <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                     {t("analysis.report.disclaimer")}
                   </p>
@@ -172,7 +172,7 @@ function Figures({ snapshot }: { snapshot: BusinessSnapshot }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-cocoa-500">
+      <p className="text-sm text-muted-foreground">
         {t("analysis.periodRange", { from: formatDate(snapshot.from), to: formatDate(snapshot.to) })}
       </p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -255,13 +255,13 @@ function Figures({ snapshot }: { snapshot: BusinessSnapshot }) {
           </CardHeader>
           <CardContent>
             {snapshot.topSuppliers.length === 0 ? (
-              <p className="text-sm text-cocoa-500">{t("analysis.noPurchases")}</p>
+              <p className="text-sm text-muted-foreground">{t("analysis.noPurchases")}</p>
             ) : (
               <ul className="divide-y divide-cocoa-100 text-sm">
                 {snapshot.topSuppliers.map((supplier) => (
                   <li key={supplier.name} className="flex justify-between gap-3 py-2">
-                    <span className="font-medium text-cocoa-900">{supplier.name}</span>
-                    <span className="text-right tabular-nums text-cocoa-600">
+                    <span className="font-medium text-foreground">{supplier.name}</span>
+                    <span className="text-right tabular-nums text-muted-foreground">
                       {formatWeight(supplier.netKg)} · {formatMoney(supplier.amount)}
                     </span>
                   </li>
@@ -276,13 +276,13 @@ function Figures({ snapshot }: { snapshot: BusinessSnapshot }) {
           </CardHeader>
           <CardContent>
             {prefinance.largest.length === 0 ? (
-              <p className="text-sm text-cocoa-500">{t("analysis.noPrefinance")}</p>
+              <p className="text-sm text-muted-foreground">{t("analysis.noPrefinance")}</p>
             ) : (
               <ul className="divide-y divide-cocoa-100 text-sm">
                 {prefinance.largest.map((buyer) => (
                   <li key={buyer.buyer} className="flex justify-between gap-3 py-2">
-                    <span className="font-medium text-cocoa-900">{buyer.buyer}</span>
-                    <span className="tabular-nums text-cocoa-600">{formatMoney(buyer.outstanding)}</span>
+                    <span className="font-medium text-foreground">{buyer.buyer}</span>
+                    <span className="tabular-nums text-muted-foreground">{formatMoney(buyer.outstanding)}</span>
                   </li>
                 ))}
               </ul>

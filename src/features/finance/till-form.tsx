@@ -136,7 +136,7 @@ export function TillForm({
         <Textarea id="till-notes" rows={2} maxLength={255} {...register("notes")} />
       </Field>
       {serverError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {serverError}
         </p>
       )}

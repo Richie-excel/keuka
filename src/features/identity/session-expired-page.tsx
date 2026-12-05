@@ -14,13 +14,13 @@ export function SessionExpiredPage() {
   const navigate = useNavigate()
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm text-center">
-        <div className="rounded-xl border border-cocoa-100 bg-white p-8 shadow-sm">
+        <div className="rounded-xl border border-cocoa-100 bg-card p-8 shadow-sm">
           <AppLogo className="mb-6" showName={false} />
-          <Clock className="mx-auto mb-4 h-12 w-12 text-amber-500" />
-          <h1 className="text-lg font-semibold text-cocoa-900">{t('sessionExpired.title')}</h1>
-          <p className="mt-2 text-sm text-cocoa-500">{t('sessionExpired.description')}</p>
+          <Clock className="mx-auto mb-4 h-12 w-12 text-warning" />
+          <h1 className="text-lg font-semibold text-foreground">{t('sessionExpired.title')}</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{t('sessionExpired.description')}</p>
           <Button className="mt-6 w-full" onClick={() => navigate('/login', { replace: true })}>
             {t('sessionExpired.signInAgain')}
           </Button>

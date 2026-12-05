@@ -109,8 +109,8 @@ export function PartnersPage({ section }: { section: PartnerSection }) {
       header: t("partners.fields.name"),
       cell: (partner) => (
         <div className="min-w-0">
-          <p className="font-medium text-cocoa-900">{partner.name}</p>
-          <p className="text-xs text-cocoa-500">
+          <p className="font-medium text-foreground">{partner.name}</p>
+          <p className="text-xs text-muted-foreground">
             {t(`partners.kinds.${partner.kind}`, partner.kind)}
           </p>
         </div>
@@ -183,7 +183,7 @@ export function PartnersPage({ section }: { section: PartnerSection }) {
           />
 
           {query.isError ? (
-            <p role="alert" className="py-4 text-sm text-destructive">
+            <p role="alert" className="py-4 text-sm text-destructive-text">
               {query.error.message}
             </p>
           ) : (
@@ -277,7 +277,7 @@ export function PartnersPage({ section }: { section: PartnerSection }) {
               }}
             />
             {toggleError && (
-              <span role="alert" className="mt-2 block text-destructive">
+              <span role="alert" className="mt-2 block text-destructive-text">
                 {toggleError}
               </span>
             )}

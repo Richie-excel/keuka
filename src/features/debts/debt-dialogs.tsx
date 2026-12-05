@@ -46,7 +46,7 @@ function TillNotice({
     <p
       role="status"
       className={`mb-4 flex items-start gap-2 rounded-md px-3 py-2 text-xs ${
-        till && !exceeds ? "bg-pod-100 text-pod-700" : "bg-amber-100 text-amber-700"
+        till && !exceeds ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning"
       }`}
     >
       <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
@@ -154,7 +154,7 @@ function LendBody({ partner, onClose }: { partner: PartnerResponse; onClose: () 
       </Field>
       <TillNotice till={till} loading={tillQuery.isPending} exceeds={exceedsTill} />
       {error && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {error}
         </p>
       )}
@@ -273,7 +273,7 @@ function RepayBody({ debt, onClose }: { debt: DebtResponse; onClose: () => void 
         </Field>
       )}
       {error && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {error}
         </p>
       )}

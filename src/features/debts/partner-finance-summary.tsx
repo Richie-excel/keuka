@@ -24,7 +24,7 @@ export function PartnerFinanceSummary({
   if (finance.isPending) return <p className="text-sm text-muted-foreground">…</p>;
   if (finance.isError) {
     return (
-      <p role="alert" className="text-sm text-destructive">
+      <p role="alert" className="text-sm text-destructive-text">
         {finance.error.message}
       </p>
     );

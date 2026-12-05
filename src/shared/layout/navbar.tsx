@@ -23,7 +23,7 @@ export function Navbar({ leading, actions, className }: NavbarProps) {
     >
       <div className="flex min-w-0 items-center gap-2">
         {leading}
-        <Link to="/" className="flex items-center gap-2 text-cocoa-900">
+        <Link to="/" className="flex items-center gap-2 text-foreground">
           <Avatar className="size-8 bg-cocoa-700 ring-1 ring-cocoa-100">
             <AvatarImage
               src={APP_ICON_URL}

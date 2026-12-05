@@ -169,7 +169,7 @@ function EnterpriseView({
         <PlanChanger enterprise={enterprise} onChanged={onClose} />
       )}
       {setActive.error && (
-        <p role="alert" className="mt-3 text-sm text-destructive">
+        <p role="alert" className="mt-3 text-sm text-destructive-text">
           {setActive.error.message}
         </p>
       )}
@@ -250,10 +250,10 @@ function PlanChanger({
 
   return (
     <div className="mt-4 rounded-lg border border-cocoa-100 p-3">
-      <label htmlFor="enterprise-plan" className="text-sm font-medium text-cocoa-900">
+      <label htmlFor="enterprise-plan" className="text-sm font-medium text-foreground">
         {t("dashboard.enterprise.changePlan")}
       </label>
-      <p className="mb-2 text-xs text-cocoa-500">{t("dashboard.enterprise.changePlanHint")}</p>
+      <p className="mb-2 text-xs text-muted-foreground">{t("dashboard.enterprise.changePlanHint")}</p>
       <div className="flex flex-col gap-2 sm:flex-row">
         <Select value={planCode} onValueChange={setPlanCode} disabled={plans.isPending}>
           <SelectTrigger id="enterprise-plan" className="w-full sm:flex-1">
@@ -277,7 +277,7 @@ function PlanChanger({
         </Button>
       </div>
       {changePlan.error && (
-        <p role="alert" className="mt-2 text-sm text-destructive">
+        <p role="alert" className="mt-2 text-sm text-destructive-text">
           {changePlan.error.message}
         </p>
       )}

@@ -15,14 +15,14 @@ export const PAYABLE_STATUS: Record<PayableStatus, StatusConfig> = {
 
 export const STOCK_STATUS: Record<StockStatus, StatusConfig> = {
   AVAILABLE: { labelKey: 'status.stock.AVAILABLE', tone: 'positive' },
-  RESERVED: { labelKey: 'status.stock.RESERVED', tone: 'pending' },
+  RESERVED: { labelKey: 'status.stock.RESERVED', tone: 'info' },
   LOADED: { labelKey: 'status.stock.LOADED', tone: 'neutral' },
 }
 
 export const DELIVERY_STATUS: Record<DeliveryStatus, StatusConfig> = {
   CANCELLED: { labelKey: 'status.delivery.CANCELLED', tone: 'negative' },
-  IN_TRANSIT: { labelKey: 'status.delivery.IN_TRANSIT', tone: 'pending' },
-  LOADED: { labelKey: 'status.delivery.LOADED', tone: 'pending' },
+  IN_TRANSIT: { labelKey: 'status.delivery.IN_TRANSIT', tone: 'info' },
+  LOADED: { labelKey: 'status.delivery.LOADED', tone: 'info' },
   DELIVERED: { labelKey: 'status.delivery.DELIVERED', tone: 'positive' },
 }
 
@@ -33,7 +33,7 @@ export const CONTRACT_STATUS: Record<ContractStatus, StatusConfig> = {
 }
 
 export const BUYER_STATUS: Record<BuyerStatus, StatusConfig> = {
-  ACTIVE: { labelKey: 'status.buyer.ACTIVE', tone: 'pending' },
+  ACTIVE: { labelKey: 'status.buyer.ACTIVE', tone: 'info' },
   SETTLED: { labelKey: 'status.buyer.SETTLED', tone: 'positive' },
   UNSETTLED: { labelKey: 'status.buyer.UNSETTLED', tone: 'negative' },
 }
@@ -52,7 +52,7 @@ export const BUYER_RISK: Record<
  * it, which is why only those two read as non-negative here.
  */
 export const SUBSCRIPTION_STATUS: Record<SubscriptionStatus, StatusConfig> = {
-  TRIAL: { labelKey: 'status.subscription.TRIAL', tone: 'pending' },
+  TRIAL: { labelKey: 'status.subscription.TRIAL', tone: 'info' },
   ACTIVE: { labelKey: 'status.subscription.ACTIVE', tone: 'positive' },
   PAST_DUE: { labelKey: 'status.subscription.PAST_DUE', tone: 'pending' },
   SUSPENDED: { labelKey: 'status.subscription.SUSPENDED', tone: 'negative' },

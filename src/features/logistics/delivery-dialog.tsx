@@ -29,7 +29,7 @@ export function DeliveryFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] hide-scrollbar overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{t("logistics.form.title")}</DialogTitle>
           <DialogDescription>{t("logistics.form.description")}</DialogDescription>

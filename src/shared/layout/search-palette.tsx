@@ -56,7 +56,7 @@ export function SearchPalette() {
           variant="secondary"
           size="icon-lg"
           aria-label={t("search.openSearch")}
-          className="px-2.5 py-3 hover:bg-cocoa-50"
+          className="px-2.5 py-3 hover:bg-muted"
         >
           <Search className="h-5 w-5" />
         </Button>
@@ -72,7 +72,7 @@ export function SearchPalette() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("search.placeholder")}
         />
-        <div className="max-h-72 overflow-y-auto hide-scrollbar">
+        <div className="max-h-72 overflow-y-auto">
           {results.length === 0 ? (
             <p className="px-2 py-4 text-center text-sm text-muted-foreground">
               {t("search.noResults", { query })}

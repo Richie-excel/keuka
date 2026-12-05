@@ -46,7 +46,7 @@ export function TillMovementsTable({
       cell: (tx) => {
         const isIn = tx.movementType === CashMovementType.IN;
         return (
-          <span className={`font-medium tabular-nums ${isIn ? "text-pod-700" : "text-cocoa-900"}`}>
+          <span className={`font-medium tabular-nums ${isIn ? "text-success" : "text-foreground"}`}>
             {isIn ? "+" : "−"}
             {formatMoney(tx.amount)}
           </span>
@@ -84,7 +84,7 @@ export function TillDetailsDialog({
 
   return (
     <Dialog open={Boolean(session)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] hide-scrollbar overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>
             {t("till.details.title", { name: current?.openedByName ?? "—" })}
@@ -107,10 +107,10 @@ export function TillDetailsDialog({
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge
                 label={t(`till.status.${current.status}`)}
-                tone={isOpen ? "pending" : "neutral"}
+                tone={isOpen ? "info" : "neutral"}
               />
               {current.closedByName && (
-                <span className="text-xs text-cocoa-500">
+                <span className="text-xs text-muted-foreground">
                   {t("till.details.closedBy", { name: current.closedByName })}
                 </span>
               )}
@@ -125,7 +125,7 @@ export function TillDetailsDialog({
                 {t("documents.actions.printTillReport")}
               </Button>
             </div>
-            <dl className="grid gap-3 rounded-lg bg-cocoa-50 p-3 text-sm sm:grid-cols-4">
+            <dl className="grid gap-3 rounded-lg bg-muted p-3 text-sm sm:grid-cols-4">
               <Amount label={t("till.openingFloat")} value={current.openingBalance} />
               <Amount
                 label={t(isOpen ? "till.available" : "till.expectedClosing")}
@@ -155,10 +155,10 @@ function Amount({
   signed?: boolean;
 }) {
   const tone =
-    signed && value ? (value < 0 ? "text-destructive" : "text-pod-700") : "text-cocoa-900";
+    signed && value ? (value < 0 ? "text-destructive-text" : "text-success") : "text-foreground";
   return (
     <div>
-      <dt className="text-cocoa-500">{label}</dt>
+      <dt className="text-muted-foreground">{label}</dt>
       <dd className={`mt-0.5 font-semibold tabular-nums ${tone}`}>
         {value === null || value === undefined
           ? "—"

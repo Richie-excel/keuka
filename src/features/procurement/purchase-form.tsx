@@ -303,13 +303,13 @@ export function PurchaseForm({
       </Field>
 
       {partnersError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {partnersError}
         </p>
       )}
 
       {!partnersLoading && !partnersError && availablePartners.length === 0 && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {t("purchases.noPartners")}
         </p>
       )}
@@ -381,13 +381,13 @@ export function PurchaseForm({
           )}
         />
       </Field>
-      <div className="mb-2 rounded-lg bg-cocoa-50 p-4">
+      <div className="mb-2 rounded-lg bg-muted p-4">
         <div className="flex items-center justify-between text-sm">
           {/* A buyer with an open advance is bought at the price agreed on it. */}
-          <span className="text-cocoa-500">
+          <span className="text-muted-foreground">
             {t(settlement ? "purchases.agreedPrice" : "purchases.todaysPrice")}
           </span>
-          <span className="font-medium text-cocoa-900">
+          <span className="font-medium text-foreground">
             {settlement
               ? `${formatMoney(settlement.unitPrice)}/kg`
               : currentPrice.isPending && !purchase
@@ -400,16 +400,16 @@ export function PurchaseForm({
         {settlement && hasSettlement && (
           <>
             <div className="mt-2 flex items-center justify-between text-sm">
-              <span className="text-cocoa-500">{t("purchases.purchaseValue")}</span>
-              <span className="font-medium text-cocoa-900">{formatMoney(settlement.total)}</span>
+              <span className="text-muted-foreground">{t("purchases.purchaseValue")}</span>
+              <span className="font-medium text-foreground">{formatMoney(settlement.total)}</span>
             </div>
             <div className="mt-1 flex items-center justify-between text-sm">
-              <span className="text-cocoa-500">
+              <span className="text-muted-foreground">
                 {t("purchases.prefinanceRepaid", {
                   weight: formatWeight(settlement.settledKg),
                 })}
               </span>
-              <span className="font-medium text-pod-700">
+              <span className="font-medium text-success">
                 −{formatMoney(settlement.settledValue)}
               </span>
             </div>
@@ -418,39 +418,39 @@ export function PurchaseForm({
         {debtRepaid > 0 && (
           <>
             <div className="mt-2 flex items-center justify-between text-sm">
-              <span className="text-cocoa-500">{t("purchases.purchaseValue")}</span>
-              <span className="font-medium text-cocoa-900">{formatMoney(valueBeforeLoans)}</span>
+              <span className="text-muted-foreground">{t("purchases.purchaseValue")}</span>
+              <span className="font-medium text-foreground">{formatMoney(valueBeforeLoans)}</span>
             </div>
             <div className="mt-1 flex items-center justify-between text-sm">
-              <span className="text-cocoa-500">{t("purchases.debtRepaid")}</span>
-              <span className="font-medium text-pod-700">−{formatMoney(debtRepaid)}</span>
+              <span className="text-muted-foreground">{t("purchases.debtRepaid")}</span>
+              <span className="font-medium text-success">−{formatMoney(debtRepaid)}</span>
             </div>
           </>
         )}
         <div className="mt-2 flex items-center justify-between border-t border-cocoa-100 pt-2">
-          <span className="font-bold text-cocoa-700">
+          <span className="font-bold text-foreground">
             {t("purchases.amountToPay")}
           </span>
-          <span className="text-lg font-semibold text-cocoa-900">
+          <span className="text-lg font-semibold text-foreground">
             {settlement || (previewUnitPrice !== undefined && Number.isFinite(netWeightValue))
               ? formatMoney(amountToPay)
               : "—"}
           </span>
         </div>
         {hasSettlement && (
-          <p className="mt-2 text-xs text-cocoa-500">{t("purchases.prefinanceRepaidNote")}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("purchases.prefinanceRepaidNote")}</p>
         )}
         {debtRepaid > 0 && (
-          <p className="mt-2 text-xs text-cocoa-500">
+          <p className="mt-2 text-xs text-muted-foreground">
             {t("purchases.debtRepaidNote", { amount: formatMoney(farmerOwes) })}
           </p>
         )}
         {currentPrice.isError && !purchase && (
-          <p role="alert" className="mt-2 text-xs text-destructive">
+          <p role="alert" className="mt-2 text-xs text-destructive-text">
             {currentPrice.error.message}
           </p>
         )}
-        <p className="mt-2 text-xs text-cocoa-500">
+        <p className="mt-2 text-xs text-muted-foreground">
           {t("purchases.priceLockedNote")}
         </p>
       </div>
@@ -468,7 +468,7 @@ export function PurchaseForm({
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {error}
         </p>
       )}

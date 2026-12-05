@@ -35,16 +35,16 @@ export function UserMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-56 rounded-lg border border-cocoa-100 bg-white p-1.5 shadow-lg">
+        <div className="absolute right-0 z-40 mt-2 w-56 rounded-lg border border-cocoa-100 bg-card p-1.5 shadow-lg">
           <div className="border-b border-cocoa-100 px-2.5 py-2">
-            <p className="truncate text-sm font-medium text-cocoa-900 ">{user.fullName}</p>
+            <p className="truncate text-sm font-medium text-foreground ">{user.fullName}</p>
             {/* One badge per role (the label used to join the whole list into one key). */}
             <RoleBadges roles={user.roles} className="mt-1" />
           </div>
           <Link
             to="/profile"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-cocoa-900 hover:bg-cocoa-50"
+            className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-foreground hover:bg-muted"
           >
             <User className="h-4 w-4" />
             {t('profile.title')}
@@ -52,7 +52,7 @@ export function UserMenu() {
           <Link
             to="/auth/change-password"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-cocoa-900 hover:bg-cocoa-50"
+            className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-foreground hover:bg-muted"
           >
             <KeyRound className="h-4 w-4" />
             {t('changePassword.title')}
@@ -60,7 +60,7 @@ export function UserMenu() {
           <Link
             to="/help"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-cocoa-900 hover:bg-cocoa-50"
+            className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-foreground hover:bg-muted"
           >
             <HelpCircle className="h-4 w-4" />
             {t('help.title')}
@@ -70,7 +70,7 @@ export function UserMenu() {
             onClick={() => void logout()}
             disabled={isLoggingOut}
             aria-busy={isLoggingOut}
-            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm text-rust-700 hover:bg-rust-100 disabled:cursor-wait disabled:opacity-80"
+            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm text-destructive-text hover:bg-destructive-subtle disabled:cursor-wait disabled:opacity-80"
           >
             {isLoggingOut ? <Loader className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}
             {t(isLoggingOut ? 'nav.loggingOut' : 'nav.logout')}

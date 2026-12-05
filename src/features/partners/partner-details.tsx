@@ -38,7 +38,7 @@ export function PartnerDetailsDialog({
 
   return (
     <Dialog open={Boolean(partner)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] hide-scrollbar overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{partner?.name}</DialogTitle>
           <DialogDescription>
@@ -86,8 +86,8 @@ export function PartnerDetailsDialog({
 
             {partner.notes && (
               <div className="text-sm">
-                <p className="text-cocoa-500">{t("partners.fields.notes")}</p>
-                <p className="mt-0.5 whitespace-pre-line text-cocoa-900">{partner.notes}</p>
+                <p className="text-muted-foreground">{t("partners.fields.notes")}</p>
+                <p className="mt-0.5 whitespace-pre-line text-foreground">{partner.notes}</p>
               </div>
             )}
           </>
@@ -125,8 +125,8 @@ export function PartnerDetailsDialog({
 function Detail({ label, value }: { label: string; value?: string }) {
   return (
     <div>
-      <dt className="text-cocoa-500">{label}</dt>
-      <dd className="mt-0.5 font-medium break-words text-cocoa-900">{value || "—"}</dd>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 font-medium break-words text-foreground">{value || "—"}</dd>
     </div>
   );
 }

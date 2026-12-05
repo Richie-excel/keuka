@@ -19,8 +19,8 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-cocoa-300 px-6 py-12 text-center">
       <img src={emptyImage} alt="" className="mb-3 h-28 w-28 object-contain" />
-      <p className="font-medium text-cocoa-900">{title}</p>
-      <p className="mt-1 max-w-sm text-sm text-cocoa-500">{description}</p>
+      <p className="font-medium text-foreground">{title}</p>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   )

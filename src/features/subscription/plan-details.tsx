@@ -24,29 +24,29 @@ export function PlanDetails({ plan: stored }: { plan: PlanResponse }) {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-2xl font-semibold text-cocoa-900">
+        <p className="text-2xl font-semibold text-foreground">
           {formatPlanPrice(plan.priceAmount, plan.currency)}
         </p>
-        <p className="mt-0.5 text-xs text-cocoa-500">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {t(`plans.billingPeriodShort.${plan.billingPeriod}`)}
         </p>
         {plan.description && (
-          <p className="mt-2 text-sm text-cocoa-700">{plan.description}</p>
+          <p className="mt-2 text-sm text-foreground">{plan.description}</p>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cocoa-500">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>
           {t("plans.fields.code")}:{" "}
-          <span className="font-medium text-cocoa-700">{plan.code}</span>
+          <span className="font-medium text-foreground">{plan.code}</span>
         </span>
         <span>
           {t("plans.fields.displayOrder")}:{" "}
-          <span className="font-medium text-cocoa-700">{plan.displayOrder}</span>
+          <span className="font-medium text-foreground">{plan.displayOrder}</span>
         </span>
         <span
           className={
-            plan.active ? "font-medium text-cocoa-700" : "font-medium text-rust-700"
+            plan.active ? "font-medium text-foreground" : "font-medium text-destructive-text"
           }
         >
           {plan.active ? t("plans.status.active") : t("plans.status.inactive")}
@@ -54,11 +54,11 @@ export function PlanDetails({ plan: stored }: { plan: PlanResponse }) {
       </div>
 
       <section className="space-y-2">
-        <h4 className="text-sm font-semibold text-cocoa-900">
+        <h4 className="text-sm font-semibold text-foreground">
           {t("plans.detail.featuresHeading")}
         </h4>
         {plan.features.length === 0 ? (
-          <p className="text-sm text-cocoa-500">{t("plans.detail.noFeatures")}</p>
+          <p className="text-sm text-muted-foreground">{t("plans.detail.noFeatures")}</p>
         ) : (
           <ul className="divide-y divide-cocoa-100 rounded-lg border border-cocoa-100">
             {plan.features.map((feature, index) => (
@@ -69,16 +69,16 @@ export function PlanDetails({ plan: stored }: { plan: PlanResponse }) {
                 <span className="flex items-center gap-2">
                   {feature.included ? (
                     <Check
-                      className="size-4 shrink-0 text-cocoa-700"
+                      className="size-4 shrink-0 text-foreground"
                       aria-hidden="true"
                     />
                   ) : (
                     <Minus
-                      className="size-4 shrink-0 text-cocoa-400"
+                      className="size-4 shrink-0 text-muted-foreground"
                       aria-hidden="true"
                     />
                   )}
-                  <span className={feature.included ? "" : "text-cocoa-500"}>
+                  <span className={feature.included ? "" : "text-muted-foreground"}>
                     {feature.label}
                   </span>
                   {/* Screen readers get the tick as words, not as a shape. */}
@@ -91,8 +91,8 @@ export function PlanDetails({ plan: stored }: { plan: PlanResponse }) {
                 <span
                   className={
                     feature.included
-                      ? "font-medium text-cocoa-900"
-                      : "text-cocoa-500"
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground"
                   }
                 >
                   {feature.value}
@@ -104,17 +104,17 @@ export function PlanDetails({ plan: stored }: { plan: PlanResponse }) {
       </section>
 
       <section className="space-y-2">
-        <h4 className="text-sm font-semibold text-cocoa-900">
+        <h4 className="text-sm font-semibold text-foreground">
           {t("plans.detail.benefitsHeading")}
         </h4>
         {plan.benefits.length === 0 ? (
-          <p className="text-sm text-cocoa-500">{t("plans.detail.noBenefits")}</p>
+          <p className="text-sm text-muted-foreground">{t("plans.detail.noBenefits")}</p>
         ) : (
-          <ul className="space-y-1.5 text-sm text-cocoa-700">
+          <ul className="space-y-1.5 text-sm text-foreground">
             {plan.benefits.map((benefit, index) => (
               <li key={index} className="flex items-start gap-2">
                 <Sparkles
-                  className="mt-0.5 size-4 shrink-0 text-cocoa-500"
+                  className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
                 />
                 {benefit}

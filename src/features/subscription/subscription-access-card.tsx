@@ -38,8 +38,8 @@ export function SubscriptionAccessCard({
               className={cn(
                 "flex size-12 shrink-0 items-center justify-center rounded-lg",
                 operational
-                  ? "bg-pod-100 text-pod-700"
-                  : "bg-rust-100 text-rust-700",
+                  ? "bg-success-subtle text-success"
+                  : "bg-destructive-subtle text-destructive-text",
               )}
             >
               {operational ? (
@@ -50,10 +50,10 @@ export function SubscriptionAccessCard({
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-cocoa-900">
+                <h2 className="text-lg font-semibold text-foreground">
                   {planName(subscription.planCode)}
                 </h2>
-                <span className="inline-flex items-center gap-1 rounded-sm bg-cocoa-100 px-2 py-0.5 text-xs font-medium text-cocoa-700">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-secondary px-2 py-0.5 text-xs font-medium text-foreground">
                   <CreditCard className="size-3.5" aria-hidden="true" />
                   {subscription.companyCode}
                 </span>
@@ -64,7 +64,7 @@ export function SubscriptionAccessCard({
                 />
                 <TenantStatusBadge status={subscription.tenantStatus} />
               </div>
-              <p className="mt-3 max-w-prose text-sm text-cocoa-500">
+              <p className="mt-3 max-w-prose text-sm text-muted-foreground">
                 {operational
                   ? t("subscription.operationalHint")
                   : t("subscription.blockedHint")}

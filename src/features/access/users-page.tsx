@@ -180,7 +180,7 @@ export function UsersPage() {
             header: t("users.company"),
             cell: (row: UserResponse) =>
               row.enterpriseName ?? (
-                <span className="text-cocoa-500">
+                <span className="text-muted-foreground">
                   {t("users.platformAccount")}
                 </span>
               ),
@@ -195,7 +195,7 @@ export function UsersPage() {
       header: t("users.status"),
       cell: (row) =>
         row.active && row.invitationPending ? (
-          <StatusBadge label={t("users.invitationPending")} tone="pending" />
+          <StatusBadge label={t("users.invitationPending")} tone="info" />
         ) : (
           <StatusBadge
             label={t(row.active ? "users.active" : "users.inactive")}
@@ -229,7 +229,7 @@ export function UsersPage() {
           />
           {isPlatform && (
             <div className="mb-4 flex items-center gap-2">
-              <label htmlFor="users-company" className="text-sm text-cocoa-700">
+              <label htmlFor="users-company" className="text-sm text-foreground">
                 {t("users.company")}
               </label>
               <Select
@@ -259,7 +259,7 @@ export function UsersPage() {
             </div>
           )}
           {setUserEnabled.isError && !selectedUser && (
-            <p role="alert" className="mb-4 text-sm text-destructive">
+            <p role="alert" className="mb-4 text-sm text-destructive-text">
               {setUserEnabled.error instanceof Error
                 ? setUserEnabled.error.message
                 : t("errors.unexpectedDescription")}
@@ -268,7 +268,7 @@ export function UsersPage() {
           {query.isError ? (
             <p
               role="alert"
-              className="py-8 text-center text-sm text-destructive"
+              className="py-8 text-center text-sm text-destructive-text"
             >
               {query.error.message}
             </p>
@@ -334,7 +334,7 @@ export function UsersPage() {
           if (!open && !isSaving) setFormDialog(null);
         }}
       >
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl hide-scrollbar">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>
               {t(
@@ -427,7 +427,7 @@ export function UsersPage() {
               />
             )}
             {removeError && (
-              <span role="alert" className="mt-2 block text-destructive">
+              <span role="alert" className="mt-2 block text-destructive-text">
                 {removeError}
               </span>
             )}

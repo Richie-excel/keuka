@@ -181,7 +181,7 @@ export function PersonnelPage() {
           {query.isError ? (
             <p
               role="alert"
-              className="py-8 text-center text-sm text-destructive"
+              className="py-8 text-center text-sm text-destructive-text"
             >
               {query.error.message}
             </p>

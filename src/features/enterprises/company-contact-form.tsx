@@ -181,7 +181,7 @@ export function CompanyContactForm({
         </Field>
       </div>
       {serverError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {serverError}
         </p>
       )}

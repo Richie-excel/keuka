@@ -38,7 +38,7 @@ export function PartnerFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] hide-scrollbar overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
             {t(`partners.sections.${section.key}.${isEdit ? "editTitle" : "createTitle"}`)}
@@ -88,7 +88,7 @@ function PartnerDialogBody({
   return (
     <>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {error}
         </p>
       )}

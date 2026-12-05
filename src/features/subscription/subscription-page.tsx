@@ -47,7 +47,7 @@ export function SubscriptionPage() {
       ) : subscription.isError ? (
         showPlatformView ? (
           <>
-            <p className="flex items-start gap-2 rounded-md bg-amber-100 px-3 py-2.5 text-xs text-amber-700">
+            <p className="flex items-start gap-2 rounded-md bg-warning-subtle px-3 py-2.5 text-xs text-warning">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               {t("subscription.platform.noTenant")}
             </p>
@@ -60,7 +60,7 @@ export function SubscriptionPage() {
             description={t("subscription.emptyDescription")}
           />
         ) : (
-          <p role="alert" className="py-8 text-center text-sm text-destructive">
+          <p role="alert" className="py-8 text-center text-sm text-destructive-text">
             {subscription.error.message}
           </p>
         )
@@ -89,7 +89,7 @@ export function SubscriptionPage() {
 
           <MyPlanCard planCode={subscription.data.planCode} />
 
-          <p className="text-xs text-cocoa-500">
+          <p className="text-xs text-muted-foreground">
             {t("subscription.serverNote")}
           </p>
         </>

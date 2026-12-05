@@ -73,15 +73,15 @@ export function AcceptInvitePage() {
     (accept.error instanceof ApiError && accept.error.status === 410);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper px-4 py-10">
-      <div className="w-full max-w-md rounded-xl border border-cocoa-100 bg-white p-6 shadow-sm sm:p-8">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <div className="w-full max-w-md rounded-xl border border-cocoa-100 bg-card p-6 shadow-sm sm:p-8">
         <AppLogo className="mb-6 py-2" showName={false} />
 
         {expired ? (
           <div className="text-center">
-            <MailX className="mx-auto mb-3 size-10 text-rust-500" aria-hidden="true" />
-            <h1 className="text-lg font-semibold text-cocoa-900">{t("invite.expiredTitle")}</h1>
-            <p className="mt-2 text-sm text-cocoa-600">{t("invite.expiredText")}</p>
+            <MailX className="mx-auto mb-3 size-10 text-destructive-text" aria-hidden="true" />
+            <h1 className="text-lg font-semibold text-foreground">{t("invite.expiredTitle")}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">{t("invite.expiredText")}</p>
             <Button asChild variant="outline" className="mt-6">
               <Link to="/login">{t("invite.toLogin")}</Link>
             </Button>
@@ -91,14 +91,14 @@ export function AcceptInvitePage() {
             <Loader className="size-8" />
           </div>
         ) : invitation.isError ? (
-          <p role="alert" className="rounded-md bg-rust-100 px-3 py-2 text-sm text-rust-700">
+          <p role="alert" className="rounded-md bg-destructive-subtle px-3 py-2 text-sm text-destructive-text">
             {apiErrorMessage(invitation.error)}
           </p>
         ) : accept.isSuccess ? (
           <div className="text-center">
-            <CircleCheck className="mx-auto mb-3 size-10 text-pod-500" aria-hidden="true" />
-            <h1 className="text-lg font-semibold text-cocoa-900">{t("invite.doneTitle")}</h1>
-            <p className="mt-2 text-sm text-cocoa-600">
+            <CircleCheck className="mx-auto mb-3 size-10 text-success" aria-hidden="true" />
+            <h1 className="text-lg font-semibold text-foreground">{t("invite.doneTitle")}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
               {t("invite.doneText", { username: accept.data.username })}
             </p>
             <Button asChild className="mt-6 w-full">
@@ -109,21 +109,21 @@ export function AcceptInvitePage() {
           </div>
         ) : (
           <form onSubmit={onSubmit} className="grid gap-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-pod-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-success">
               {t("invite.eyebrow")}
             </p>
-            <h1 className="text-xl font-semibold text-balance text-cocoa-900">
+            <h1 className="text-xl font-semibold text-balance text-foreground">
               {t("invite.title", { company: invitation.data.companyName })}
             </h1>
-            <p className="mb-4 text-sm text-cocoa-600">{t("invite.intro")}</p>
+            <p className="mb-4 text-sm text-muted-foreground">{t("invite.intro")}</p>
 
-            <dl className="mb-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg bg-cocoa-50 px-4 py-3 text-sm">
-              <dt className="text-cocoa-500">{t("invite.name")}</dt>
-              <dd className="min-w-0 font-medium text-cocoa-900">{invitation.data.fullName}</dd>
-              <dt className="text-cocoa-500">{t("invite.username")}</dt>
-              <dd className="min-w-0 font-mono text-cocoa-900">{invitation.data.username}</dd>
-              <dt className="text-cocoa-500">{t("invite.email")}</dt>
-              <dd className="min-w-0 break-all text-cocoa-900">{invitation.data.email}</dd>
+            <dl className="mb-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg bg-muted px-4 py-3 text-sm">
+              <dt className="text-muted-foreground">{t("invite.name")}</dt>
+              <dd className="min-w-0 font-medium text-foreground">{invitation.data.fullName}</dd>
+              <dt className="text-muted-foreground">{t("invite.username")}</dt>
+              <dd className="min-w-0 font-mono text-foreground">{invitation.data.username}</dd>
+              <dt className="text-muted-foreground">{t("invite.email")}</dt>
+              <dd className="min-w-0 break-all text-foreground">{invitation.data.email}</dd>
             </dl>
 
             <Field label={t("invite.password")} htmlFor="invite-password" required>
@@ -177,7 +177,7 @@ export function AcceptInvitePage() {
             </Field>
 
             {accept.isError && (
-              <p role="alert" className="mb-3 rounded-md bg-rust-100 px-3 py-2 text-sm text-rust-700">
+              <p role="alert" className="mb-3 rounded-md bg-destructive-subtle px-3 py-2 text-sm text-destructive-text">
                 {apiErrorMessage(accept.error)}
               </p>
             )}
@@ -185,7 +185,7 @@ export function AcceptInvitePage() {
             <SubmitButton pending={accept.isPending} disabled={!isValid} className="mt-2 w-full">
               {t("invite.submit")}
             </SubmitButton>
-            <p className="mt-3 text-center text-xs text-cocoa-500">
+            <p className="mt-3 text-center text-xs text-muted-foreground">
               {t("invite.expires", { date: formatDateTime(invitation.data.expiresAt) })}
             </p>
           </form>

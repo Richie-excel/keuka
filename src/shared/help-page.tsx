@@ -15,19 +15,19 @@ export function HelpPage() {
       <Card>
         <CardContent>
           <div className="flex justify-between border-b border-cocoa-100 pb-3 text-sm">
-            <span className="text-cocoa-500">{t("appName")}</span>
-            <span className="font-medium text-cocoa-900">
+            <span className="text-muted-foreground">{t("appName")}</span>
+            <span className="font-medium text-foreground">
               {t("help.appVersion")} {APP_VERSION}
             </span>
           </div>
           <div className="pt-4">
             <div className="mb-2 flex items-center gap-2">
-              <HelpCircle className="h-4 w-4 text-cocoa-500" />
-              <p className="text-sm font-medium text-cocoa-900">
+              <HelpCircle className="h-4 w-4 text-muted-foreground" />
+              <p className="text-sm font-medium text-foreground">
                 {t("help.supportTitle")}
               </p>
             </div>
-            <p className="text-sm text-cocoa-500">
+            <p className="text-sm text-muted-foreground">
               {t("help.supportDescription")}
             </p>
           </div>

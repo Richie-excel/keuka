@@ -102,11 +102,11 @@ export function MyEnterprisePage() {
         }
       />
 
-      <section className="rounded-xl border border-cocoa-100 bg-white p-4 sm:p-5">
-        <h2 className="text-sm font-semibold text-cocoa-900">
+      <section className="rounded-xl border border-cocoa-100 bg-card p-4 sm:p-5">
+        <h2 className="text-sm font-semibold text-foreground">
           {t("enterprises.identityHeading")}
         </h2>
-        <p className="mt-1 max-w-2xl text-xs text-cocoa-500">
+        <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
           {t("enterprises.identityDescription")}
         </p>
 
@@ -118,7 +118,7 @@ export function MyEnterprisePage() {
             ))}
           </dl>
         ) : subscription.isError ? (
-          <p role="alert" className="py-4 text-sm text-destructive">
+          <p role="alert" className="py-4 text-sm text-destructive-text">
             {subscriptionError}
           </p>
         ) : (
@@ -157,7 +157,7 @@ export function MyEnterprisePage() {
             </dl>
 
             {!subscription.data.operationalAccess && (
-              <p className="mt-4 flex items-start gap-2 rounded-md bg-amber-100 px-3 py-2.5 text-xs text-amber-700">
+              <p className="mt-4 flex items-start gap-2 rounded-md bg-warning-subtle px-3 py-2.5 text-xs text-warning">
                 <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 {t("enterprises.noOperationalAccess")}
               </p>
@@ -166,10 +166,10 @@ export function MyEnterprisePage() {
             <div className="mt-6 border-t border-cocoa-100 pt-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-cocoa-900">
+                  <h3 className="text-sm font-semibold text-foreground">
                     {t("enterprises.contact.heading")}
                   </h3>
-                  <p className="mt-1 max-w-2xl text-xs text-cocoa-500">
+                  <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
                     {t("enterprises.contact.description")}
                   </p>
                 </div>
@@ -193,10 +193,10 @@ export function MyEnterprisePage() {
       <section className="mt-8 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-cocoa-900">
+            <h2 className="text-sm font-semibold text-foreground">
               {t("enterprises.myWarehousesHeading")}
             </h2>
-            <p className="mt-1 max-w-2xl text-xs text-cocoa-500">
+            <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
               {t("enterprises.myWarehousesDescription")}
             </p>
           </div>
@@ -212,7 +212,7 @@ export function MyEnterprisePage() {
         </div>
 
         {warehouses.isError ? (
-          <p role="alert" className="py-4 text-sm text-destructive">
+          <p role="alert" className="py-4 text-sm text-destructive-text">
             {warehousesError}
           </p>
         ) : (

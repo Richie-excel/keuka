@@ -40,7 +40,7 @@ export function InventoryPage() {
       <div>
         <PageHeader title={t("inventory.title")} icon={Package} />
         {balance.isError ? (
-          <p role="alert" className="py-6 text-center text-sm text-destructive">
+          <p role="alert" className="py-6 text-center text-sm text-destructive-text">
             {balance.error.message}
           </p>
         ) : (
@@ -53,7 +53,7 @@ export function InventoryPage() {
           </div>
         )}
         {movements.isError ? (
-          <p role="alert" className="py-6 text-center text-sm text-destructive">
+          <p role="alert" className="py-6 text-center text-sm text-destructive-text">
             {movements.error.message}
           </p>
         ) : (

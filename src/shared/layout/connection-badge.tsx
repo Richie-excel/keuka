@@ -17,13 +17,13 @@ export function ConnectionBadge() {
     <span
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
-        isOnline ? 'bg-pod-100 text-pod-700' : 'bg-amber-100 text-amber-700',
+        isOnline ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning',
       )}
     >
       <span
         className={cn(
           'h-1.5 w-1.5 rounded-full',
-          isOnline ? 'bg-pod-500' : 'bg-amber-500',
+          isOnline ? 'bg-success' : 'bg-warning',
         )}
       />
       {isOnline ? t('common.online') : t('common.offlineSaving')}

@@ -218,7 +218,7 @@ function EmployeeForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="max-h-[65vh] space-y-1 overflow-y-auto px-1 text-left hide-scrollbar"
+      className="max-h-[65vh] space-y-1 overflow-y-auto px-1 text-left"
     >
       <Field
         label={t("personnel.fullName")}
@@ -419,7 +419,7 @@ function EmployeeForm({
       )}
 
       {serverError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {serverError}
         </p>
       )}

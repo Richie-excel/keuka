@@ -19,7 +19,7 @@ export function PasswordRequirements({
           <li
             key={rule.key}
             className={`flex items-center gap-1.5 ${
-              met ? "text-pod-700" : "text-rust-700"
+              met ? "text-success" : "text-destructive-text"
             }`}
           >
             {met ? (

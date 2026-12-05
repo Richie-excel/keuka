@@ -22,14 +22,14 @@ interface FieldProps {
 export function Field({ label, htmlFor, hint, error, required, children }: FieldProps) {
   return (
     <div className="mb-4">
-      <Label htmlFor={htmlFor} className="mb-1 text-cocoa-700">
+      <Label htmlFor={htmlFor} className="mb-1 text-foreground">
         {label}
-        {required && <span className="text-destructive"> *</span>}
+        {required && <span className="text-destructive-text"> *</span>}
       </Label>
       {children}
-      {hint && !error && <p className="mt-1 text-[0.5rem] text-cocoa-500">{hint}</p>}
+      {hint && !error && <p className="mt-1 text-[0.5rem] text-muted-foreground">{hint}</p>}
       {error && (
-        <p role="alert" className="mt-1 text-xs font-medium text-destructive">
+        <p role="alert" className="mt-1 text-xs font-medium text-destructive-text">
           {error}
         </p>
       )}
@@ -44,7 +44,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        'w-full rounded-md border border-cocoa-300 bg-white px-3 py-2.5 text-base text-cocoa-900 focus:outline-none focus:ring-2 focus:ring-cocoa-500',
+        'w-full rounded-md border border-cocoa-300 bg-card px-3 py-2.5 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-cocoa-500',
         className,
       )}
       {...props}

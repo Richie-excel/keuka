@@ -81,14 +81,14 @@ export function ExpensesPage() {
       header: t("expenses.columns.what"),
       cell: (expense) => (
         <div>
-          <p className={expense.status === ExpenseStatus.CANCELLED ? "text-cocoa-400 line-through" : "font-medium text-cocoa-900"}>
+          <p className={expense.status === ExpenseStatus.CANCELLED ? "text-muted-foreground line-through" : "font-medium text-foreground"}>
             {expense.description}
           </p>
           {expense.beneficiary && (
-            <p className="text-xs text-cocoa-500">{t("expenses.paidTo", { name: expense.beneficiary })}</p>
+            <p className="text-xs text-muted-foreground">{t("expenses.paidTo", { name: expense.beneficiary })}</p>
           )}
           {expense.cancelReason && (
-            <p className="text-xs text-rust-700">{t("expenses.cancelledBecause", { reason: expense.cancelReason })}</p>
+            <p className="text-xs text-destructive-text">{t("expenses.cancelledBecause", { reason: expense.cancelReason })}</p>
           )}
         </div>
       ),
@@ -150,7 +150,7 @@ export function ExpensesPage() {
               </Select>
             </div>
             {query.isError ? (
-              <p role="alert" className="py-8 text-center text-sm text-destructive">
+              <p role="alert" className="py-8 text-center text-sm text-destructive-text">
                 {listError}
               </p>
             ) : (
@@ -248,7 +248,7 @@ function CancelExpenseForm({ expense, onDone }: { expense: ExpenseResponse; onDo
         />
       </Field>
       {cancel.isError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {error}
         </p>
       )}

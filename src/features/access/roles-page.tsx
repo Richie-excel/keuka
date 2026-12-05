@@ -171,7 +171,7 @@ export function RolesPage() {
       />
 
       {query.isError ? (
-        <p role="alert" className="py-8 text-center text-sm text-destructive">
+        <p role="alert" className="py-8 text-center text-sm text-destructive-text">
           {query.error.message}
         </p>
       ) : (
@@ -232,7 +232,7 @@ export function RolesPage() {
           </div>
 
           {!selectedRole ? (
-            <p className="text-sm text-cocoa-500">
+            <p className="text-sm text-muted-foreground">
               {t("roles.chooseHint", {
                 defaultValue: "Choose a role to view or edit its permissions.",
               })}
@@ -240,7 +240,7 @@ export function RolesPage() {
           ) : (
             <>
               {isBuiltIn && (
-                <p className="rounded-md bg-cocoa-50 px-3 py-2 text-sm text-cocoa-700">
+                <p className="rounded-md bg-muted px-3 py-2 text-sm text-foreground">
                   {t("roles.builtInNotice", {
                     defaultValue:
                       "Built-in roles can’t be edited. Duplicate this role to make a version with different permissions.",
@@ -281,13 +281,13 @@ export function RolesPage() {
               />
 
               {serverError && (
-                <p role="alert" className="text-sm text-destructive">
+                <p role="alert" className="text-sm text-destructive-text">
                   {serverError}
                 </p>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-cocoa-100 pt-4">
-                <p className="text-sm text-cocoa-500">
+                <p className="text-sm text-muted-foreground">
                   {t("roles.selectedCount", {
                     selected: permissions.length,
                     total: PERMISSION_TOTAL,
@@ -492,7 +492,7 @@ function NewRoleForm({
         </InputGroup>
       </Field>
       {serverError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
+        <p role="alert" className="mb-3 text-sm text-destructive-text">
           {serverError}
         </p>
       )}

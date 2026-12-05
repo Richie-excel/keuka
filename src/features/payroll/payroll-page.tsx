@@ -96,7 +96,7 @@ export function PayrollPage() {
     {
       header: t("payroll.columnEmployee"),
       cell: (current) => (
-        <span className="font-medium text-cocoa-900">{current.fullName}</span>
+        <span className="font-medium text-foreground">{current.fullName}</span>
       ),
     },
     {
@@ -107,7 +107,7 @@ export function PayrollPage() {
     {
       header: t("payroll.pendingPayroll"),
       cell: (current) => (
-        <span className="font-semibold tabular-nums text-cocoa-900">
+        <span className="font-semibold tabular-nums text-foreground">
           {formatMoney(current.salaryDue ?? 0)}
         </span>
       ),
@@ -179,7 +179,7 @@ export function PayrollPage() {
 
   if (employeesQuery.isError)
     return (
-      <p role="alert" className="py-8 text-center text-sm text-destructive">
+      <p role="alert" className="py-8 text-center text-sm text-destructive-text">
         {employeesQuery.error.message}
       </p>
     );
@@ -256,11 +256,11 @@ export function PayrollPage() {
 
       {printPrompt.dialog}
       <Dialog open={selectedEmployee !== null} onOpenChange={closeEmployee}>
-        <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-3xl hide-scrollbar">
+        <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>
               {employee?.fullName}
-              <span className="font-normal text-cocoa-500">
+              <span className="font-normal text-muted-foreground">
                 {" "}
                 · {t(`payroll.modes.${mode}.title`)}
               </span>
@@ -269,22 +269,22 @@ export function PayrollPage() {
               {t(`payroll.modes.${mode}.description`)}
             </DialogDescription>
           </DialogHeader>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-cocoa-50 p-3">
-            <span className="text-sm text-cocoa-700">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-muted p-3">
+            <span className="text-sm text-foreground">
               {t("payroll.currentDue")}
             </span>
-            <span className="text-xl font-semibold tabular-nums text-cocoa-900">
+            <span className="text-xl font-semibold tabular-nums text-foreground">
               {formatMoney(employee?.salaryDue ?? 0)}
             </span>
             {advanceBalance > 0 && (
-              <span className="basis-full text-xs text-cocoa-600">
+              <span className="basis-full text-xs text-muted-foreground">
                 {t("payroll.advance.outstanding", {
                   amount: formatMoney(advanceBalance),
                 })}
               </span>
             )}
             {employee?.active && employee.monthlySalary && employee.nextSalaryDate && (
-              <span className="basis-full text-xs text-cocoa-600">
+              <span className="basis-full text-xs text-muted-foreground">
                 {t("payroll.automatic.next", {
                   amount: formatMoney(employee.monthlySalary),
                   date: formatDate(employee.nextSalaryDate),
@@ -294,18 +294,18 @@ export function PayrollPage() {
           </div>
 
           {employee?.hireDate && !employee.monthlySalary && (
-            <p role="alert" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            <p role="alert" className="rounded-md bg-warning-subtle px-3 py-2 text-sm text-warning">
               {t("payroll.automatic.agreedSalaryMissing")}
             </p>
           )}
 
           {employee && !employee.hireDate && (
-            <p role="alert" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            <p role="alert" className="rounded-md bg-warning-subtle px-3 py-2 text-sm text-warning">
               {t("payroll.advance.hireDateRequired")}
             </p>
           )}
           {employee?.hireDate && inFirstMonth && (
-            <p role="status" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            <p role="status" className="rounded-md bg-warning-subtle px-3 py-2 text-sm text-warning">
               {t("payroll.advance.firstMonth", {
                 date: formatDate(employee.salaryDueFrom),
               })}
@@ -319,14 +319,14 @@ export function PayrollPage() {
           {(collectMutation.isError ||
             employeeQuery.isError ||
             historyQuery.isError) && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-destructive-text">
               {collectMutation.error?.message ??
                 employeeQuery.error?.message ??
                 historyQuery.error?.message}
             </p>
           )}
           {collectMutation.isSuccess && (
-            <p role="status" className="text-sm text-pod-700">
+            <p role="status" className="text-sm text-success">
               {t("payroll.collectionSaved")}
             </p>
           )}
@@ -345,24 +345,24 @@ export function PayrollPage() {
                       <Loader />
                     </div>
                   ) : cashSessionQuery.isError ? (
-                    <p role="alert" className="text-sm text-destructive">
+                    <p role="alert" className="text-sm text-destructive-text">
                       {cashSessionQuery.error.message}
                     </p>
                   ) : !employee?.hireDate ? (
-                    <p className="text-sm text-cocoa-600">
+                    <p className="text-sm text-muted-foreground">
                       {t("payroll.advance.hireDateRequired")}
                     </p>
                   ) : inFirstMonth && !employee.monthlySalary ? (
-                    <p className="text-sm text-cocoa-600">
+                    <p className="text-sm text-muted-foreground">
                       {t("payroll.advance.agreedSalaryRequired")}
                     </p>
                   ) : !cashSessionQuery.openSession ? (
-                    <p role="alert" className="text-sm text-amber-700">
+                    <p role="alert" className="text-sm text-warning">
                       {t("payroll.openTillRequired")}
                     </p>
                   ) : (
                     <>
-                      <p className="mb-3 rounded-md bg-pod-100 px-3 py-2 text-xs text-pod-700">
+                      <p className="mb-3 rounded-md bg-success-subtle px-3 py-2 text-xs text-success">
                         {t("payroll.tillAvailable", {
                           amount: formatMoney(
                             cashSessionQuery.openSession.availableBalance,
@@ -401,11 +401,11 @@ export function PayrollPage() {
                     <Loader />
                   </div>
                 ) : historyQuery.isError ? (
-                  <p role="alert" className="text-sm text-destructive">
+                  <p role="alert" className="text-sm text-destructive-text">
                     {historyQuery.error.message}
                   </p>
                 ) : historyQuery.data.content.length === 0 ? (
-                  <p className="text-sm text-cocoa-500">
+                  <p className="text-sm text-muted-foreground">
                     {t("payroll.noPayouts")}
                   </p>
                 ) : (
@@ -416,21 +416,21 @@ export function PayrollPage() {
                         className="flex flex-col justify-between gap-1 border-b border-cocoa-100 py-2 text-sm sm:flex-row sm:items-center"
                       >
                         <div>
-                          <p className="font-medium text-cocoa-900">
+                          <p className="font-medium text-foreground">
                             {formatMoney(payout.amount)}
                             {payout.kind === "ADVANCE" && (
-                              <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+                              <span className="ml-2 rounded bg-warning-subtle px-1.5 py-0.5 text-[11px] font-medium text-warning">
                                 {t("payroll.advance.badge")}
                               </span>
                             )}
                           </p>
-                          <p className="text-xs text-cocoa-500">
+                          <p className="text-xs text-muted-foreground">
                             {t("payroll.signedBy", {
                               name: payout.signatureName,
                             })}
                           </p>
                         </div>
-                        <time className="text-xs text-cocoa-500">
+                        <time className="text-xs text-muted-foreground">
                           {formatDateTime(payout.paidAt)}
                         </time>
                       </div>

@@ -155,7 +155,7 @@ function EnterpriseForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="max-h-[65vh] space-y-1 overflow-y-auto px-1 hide-scrollbar"
+      className="max-h-[65vh] space-y-1 overflow-y-auto px-1"
     >
       {isCreate ? (
         <>
@@ -329,7 +329,7 @@ function EnterpriseForm({
               </InputGroup>
             </Field>
             {/* No password: the boss is emailed an invitation to choose their own. */}
-            <p className="mt-6 flex items-start gap-2 self-start rounded-md bg-cocoa-50 px-3 py-2 text-xs text-cocoa-700">
+            <p className="mt-6 flex items-start gap-2 self-start rounded-md bg-muted px-3 py-2 text-xs text-foreground">
               <Mail className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               {t("dashboard.enterprise.invitationNotice")}
             </p>
@@ -433,7 +433,7 @@ function EnterpriseForm({
         </>
       )}
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {error.message}
         </p>
       )}

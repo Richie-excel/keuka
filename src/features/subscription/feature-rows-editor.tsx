@@ -54,7 +54,7 @@ export function FeatureRowsEditor({
       {values.map((feature, index) => (
         <div
           key={index}
-          className="grid grid-cols-1 items-center gap-2 rounded-md border border-cocoa-100 bg-paper p-2 sm:grid-cols-[1fr_1fr_auto_auto]"
+          className="grid grid-cols-1 items-center gap-2 rounded-md border border-cocoa-100 bg-background p-2 sm:grid-cols-[1fr_1fr_auto_auto]"
         >
           <InputGroup>
             <InputGroupAddon align="inline-start">
@@ -82,7 +82,7 @@ export function FeatureRowsEditor({
               onChange={(event) => update(index, { value: event.target.value })}
             />
           </InputGroup>
-          <label className="flex items-center gap-2 whitespace-nowrap pr-1 text-xs text-cocoa-600">
+          <label className="flex items-center gap-2 whitespace-nowrap pr-1 text-xs text-muted-foreground">
             <Checkbox
               checked={feature.included}
               disabled={disabled}

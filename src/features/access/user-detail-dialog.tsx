@@ -44,7 +44,7 @@ export function UserDetailDialog({
       }}
     >
       {user && (
-        <DialogContent className="sm:max-w-xl max-h-[97vh] overflow-y-auto hide-scrollbar">
+        <DialogContent className="sm:max-w-xl max-h-[97vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{t("users.detailsTitle")}</DialogTitle>
             <DialogDescription>{user.fullName}</DialogDescription>
@@ -76,7 +76,7 @@ export function UserDetailDialog({
             />
           </dl>
           {error && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-destructive-text">
               {error}
             </p>
           )}

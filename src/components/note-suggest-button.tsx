@@ -50,7 +50,7 @@ export function NoteSuggestButton({
         type="button"
         variant="ghost"
         size="sm"
-        className="h-7 gap-1.5 px-2 text-xs text-cocoa-600"
+        className="h-7 gap-1.5 px-2 text-xs text-muted-foreground"
         disabled={disabled || suggest.isPending}
         aria-busy={suggest.isPending}
         onClick={handleClick}

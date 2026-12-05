@@ -52,7 +52,7 @@ export function PhoneInput({
 
   return (
     <InputGroup className={className}>
-      <InputGroupAddon align="inline-start" className="gap-1.5 text-cocoa-700">
+      <InputGroupAddon align="inline-start" className="gap-1.5 text-foreground">
         <CameroonFlag />
         <span className="text-sm tabular-nums">{CAMEROON_DIAL_CODE}</span>
       </InputGroupAddon>

@@ -71,7 +71,7 @@ export function RetentionPage() {
     {
       header: t("retention.record"),
       cell: (row) => (
-        <span className="font-medium text-cocoa-900">{row.label}</span>
+        <span className="font-medium text-foreground">{row.label}</span>
       ),
     },
     {
@@ -97,7 +97,7 @@ export function RetentionPage() {
         return (
           <span className="flex flex-col">
             <span>{formatDate(row.purgeAt)}</span>
-            <span className="text-xs text-cocoa-500">
+            <span className="text-xs text-muted-foreground">
               {t("retention.inDays", { count: days })}
             </span>
           </span>
@@ -129,7 +129,7 @@ export function RetentionPage() {
           {watches.isError ? (
             <p
               role="alert"
-              className="py-8 text-center text-sm text-destructive"
+              className="py-8 text-center text-sm text-destructive-text"
             >
               {watches.error.message}
             </p>

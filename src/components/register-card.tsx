@@ -63,7 +63,7 @@ export function RegisterCard<T>({
             {headerAction}
           </div>
           {description && (
-            <p className="text-sm text-cocoa-500">{description}</p>
+            <p className="text-sm text-muted-foreground">{description}</p>
           )}
         </div>
         {filterRow}

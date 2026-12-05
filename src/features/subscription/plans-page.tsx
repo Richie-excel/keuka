@@ -88,7 +88,7 @@ export function PlansPage() {
       />
 
       {plans.isError ? (
-        <p role="alert" className="py-8 text-center text-sm text-destructive">
+        <p role="alert" className="py-8 text-center text-sm text-destructive-text">
           {errorMessage}
         </p>
       ) : (
@@ -128,7 +128,7 @@ export function PlansPage() {
             <Card className="mt-8">
               <CardHeader>
                 <CardTitle>{t("plans.compare.heading")}</CardTitle>
-                <p className="text-xs text-cocoa-500">
+                <p className="text-xs text-muted-foreground">
                   {t("plans.compare.description")}
                 </p>
               </CardHeader>

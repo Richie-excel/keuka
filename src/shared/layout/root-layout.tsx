@@ -59,7 +59,7 @@ export function RootLayout() {
             imageClassName={page.backdropImage}
           />
         )}
-        <div className="h-full min-h-0 overflow-y-auto overscroll-none pb-5 pt-2 hide-scrollbar md:pb-8 md:pt-0">
+        <div className="h-full min-h-0 overflow-y-auto overscroll-none pb-5 pt-2 md:pb-8 md:pt-0">
           <Outlet />
         </div>
       </main>

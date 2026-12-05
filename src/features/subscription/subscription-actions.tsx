@@ -49,7 +49,7 @@ export function SubscriptionActions({
 
   if (subscription.tenantStatus === EnterpriseStatus.CLOSED) {
     return (
-      <p className="text-sm text-cocoa-500">
+      <p className="text-sm text-muted-foreground">
         {t("subscription.closedNotice")}
       </p>
     );
@@ -105,7 +105,7 @@ export function SubscriptionActions({
         )}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {error.message}
         </p>
       )}

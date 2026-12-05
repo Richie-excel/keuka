@@ -49,7 +49,7 @@ export function PlatformSubscriptions() {
     {
       header: t("subscription.company"),
       cell: (row) => (
-        <span className="font-medium text-cocoa-900">{row.displayName}</span>
+        <span className="font-medium text-foreground">{row.displayName}</span>
       ),
     },
     {
@@ -90,7 +90,7 @@ export function PlatformSubscriptions() {
     <Card>
       <CardHeader>
         <CardTitle>{t("subscription.platform.heading")}</CardTitle>
-        <p className="text-xs text-cocoa-500">
+        <p className="text-xs text-muted-foreground">
           {t("subscription.platform.description")}
         </p>
       </CardHeader>
@@ -100,7 +100,7 @@ export function PlatformSubscriptions() {
             <Loader />
           </div>
         ) : enterprises.isError ? (
-          <p role="alert" className="py-4 text-sm text-destructive">
+          <p role="alert" className="py-4 text-sm text-destructive-text">
             {enterprises.error.message}
           </p>
         ) : (

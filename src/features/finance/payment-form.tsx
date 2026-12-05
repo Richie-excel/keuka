@@ -130,7 +130,7 @@ export function PaymentForm({
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {cashSession.isError && method === PaymentMethod.CASH && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {cashSessionError}
         </p>
       )}
@@ -237,14 +237,14 @@ export function PaymentForm({
         </InputGroup>
       </Field>
       {method === PaymentMethod.CASH && !cashSessionId && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {canReadCashSession
             ? t("payments.cashTillRequired")
             : t("payments.cashTillPermissionRequired")}
         </p>
       )}
       {serverError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {serverError}
         </p>
       )}

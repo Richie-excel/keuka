@@ -50,7 +50,7 @@ export function UserPermissions({
         {preview.map(({ module, action }) => (
           <span
             key={`${module}_${action}`}
-            className="inline-flex items-center rounded-full bg-cocoa-50 px-2.5 py-1 text-xs font-medium text-cocoa-700 ring-1 ring-cocoa-100"
+            className="inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground ring-1 ring-cocoa-100"
           >
             {moduleLabel(module)} · {actionLabel(action)}
           </span>
@@ -63,7 +63,7 @@ export function UserPermissions({
           aria-label={t("users.viewAllPermissions", {
             defaultValue: "View all permissions",
           })}
-          className="gap-1.5 text-cocoa-700"
+          className="gap-1.5 text-foreground"
         >
           <Eye className="size-4" aria-hidden="true" />
           {remaining > 0 && <span className="text-xs">+{remaining}</span>}
@@ -84,7 +84,7 @@ export function UserPermissions({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="max-h-[60vh] space-y-2 overflow-y-auto pr-1 hide-scrollbar">
+          <div className="max-h-[60vh] space-y-2 overflow-y-auto pr-1">
             {groups.map((group) => {
               const extras = group.actions.filter(
                 (action) =>
@@ -100,9 +100,9 @@ export function UserPermissions({
                   key={group.module}
                   className="group rounded-lg border border-cocoa-100"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-cocoa-900 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                     <span>{moduleLabel(group.module)}</span>
-                    <span className="flex items-center gap-2 text-xs font-normal text-cocoa-500">
+                    <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
                       {granted} / {rows.length}
                       <ChevronDown
                         className="size-4 transition-transform group-open:rotate-180"
@@ -117,17 +117,17 @@ export function UserPermissions({
                         <li
                           key={action}
                           className={`flex items-center gap-2 text-sm ${
-                            has ? "text-cocoa-900" : "text-muted-foreground"
+                            has ? "text-foreground" : "text-muted-foreground"
                           }`}
                         >
                           {has ? (
                             <Check
-                              className="size-4 shrink-0 text-pod-700"
+                              className="size-4 shrink-0 text-success"
                               aria-hidden="true"
                             />
                           ) : (
                             <X
-                              className="size-4 shrink-0 text-cocoa-300"
+                              className="size-4 shrink-0 text-muted-foreground"
                               aria-hidden="true"
                             />
                           )}

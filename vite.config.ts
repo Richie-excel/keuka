@@ -82,6 +82,9 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/keuka/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,ico,jpg}'],
+        // The app script is over workbox's 2 MiB default since the charts library; it
+        // must still be precached, or the app would not open offline.
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       devOptions: {
         enabled: false,

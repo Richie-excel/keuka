@@ -30,7 +30,7 @@ export function PrefinanceDetailsPage() {
 
   if (buyerQuery.isError || prefinanceQuery.isError) {
     return (
-      <p role="alert" className="py-8 text-center text-sm text-destructive">
+      <p role="alert" className="py-8 text-center text-sm text-destructive-text">
         {(buyerQuery.error ?? prefinanceQuery.error)?.message}
       </p>
     );
@@ -75,37 +75,37 @@ export function PrefinanceDetailsPage() {
           </CardHeader>
           <CardContent className="divide-y divide-cocoa-100">
             <div className="flex justify-between py-3 text-sm">
-              <span className="text-cocoa-500">
+              <span className="text-muted-foreground">
                 {t("buyers.columnAdvanced")}
               </span>
-              <span className="font-medium text-cocoa-900">
+              <span className="font-medium text-foreground">
                 {formatMoney(prefinance?.amount ?? 0)}
               </span>
             </div>
             <div className="flex justify-between py-3 text-sm">
-              <span className="text-cocoa-500">{t("buyers.unitPrice")}</span>
-              <span className="font-medium text-cocoa-900">
+              <span className="text-muted-foreground">{t("buyers.unitPrice")}</span>
+              <span className="font-medium text-foreground">
                 {formatMoney(prefinance?.historicalUnitPrice ?? 0)}/kg
               </span>
             </div>
             <div className="flex justify-between py-3 text-sm">
-              <span className="text-cocoa-500">
+              <span className="text-muted-foreground">
                 {t("buyers.deliveredQuantity")}
               </span>
-              <span className="font-medium text-cocoa-900">
+              <span className="font-medium text-foreground">
                 {formatWeight(prefinance?.deliveredQuantity ?? 0)}
               </span>
             </div>
             <div className="flex justify-between py-3 text-sm">
-              <span className="text-cocoa-500">
+              <span className="text-muted-foreground">
                 {t("buyers.totalOutstanding")}
               </span>
-              <span className="font-medium text-cocoa-900">
+              <span className="font-medium text-foreground">
                 {formatMoney(prefinance?.outstandingAdvance ?? 0)}
               </span>
             </div>
             <div className="flex justify-between py-3 text-sm">
-              <span className="text-cocoa-500">{t("buyers.columnStatus")}</span>
+              <span className="text-muted-foreground">{t("buyers.columnStatus")}</span>
               <StatusBadge
                 label={prefinance?.status ?? "—"}
                 tone={isSettled ? "positive" : "pending"}
@@ -116,7 +116,7 @@ export function PrefinanceDetailsPage() {
         {/* Cocoa the buyer brings is a purchase like any other: recording it on
           the purchase form repays this advance at its agreed price. */}
         {prefinance && !isSettled && (
-          <div className="mt-4 space-y-3 rounded-lg bg-cocoa-50 p-4 text-sm text-cocoa-700">
+          <div className="mt-4 space-y-3 rounded-lg bg-muted p-4 text-sm text-foreground">
             <p className="flex items-start gap-2">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {t("buyers.settleThroughPurchase")}

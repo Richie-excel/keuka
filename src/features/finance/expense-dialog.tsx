@@ -135,7 +135,7 @@ function ExpenseForm({ onDone }: { onDone: () => void }) {
   if (!till.openSession) {
     return (
       <div className="space-y-4">
-        <p role="alert" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p role="alert" className="rounded-md bg-warning-subtle px-3 py-2 text-sm text-warning">
           {t("expenses.form.tillRequired")}
         </p>
         <DialogFooter>
@@ -151,7 +151,7 @@ function ExpenseForm({ onDone }: { onDone: () => void }) {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-1">
-      <p className="mb-3 rounded-md bg-pod-100 px-3 py-2 text-xs text-pod-700">
+      <p className="mb-3 rounded-md bg-success-subtle px-3 py-2 text-xs text-success">
         {t("expenses.form.tillAvailable", { amount: formatMoney(available ?? 0) })}
       </p>
 
@@ -181,7 +181,7 @@ function ExpenseForm({ onDone }: { onDone: () => void }) {
               type="button"
               variant="ghost"
               size="sm"
-              className="mt-1 h-7 gap-1 px-2 text-xs text-cocoa-600"
+              className="mt-1 h-7 gap-1 px-2 text-xs text-muted-foreground"
               onClick={() => setNewCategory("")}
               disabled={pending}
             >

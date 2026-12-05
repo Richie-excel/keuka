@@ -10,8 +10,8 @@ import type { ReactNode } from "react";
 export function Detail({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
-      <dt className="text-cocoa-500">{label}</dt>
-      <dd className="mt-1 font-medium text-cocoa-900">{value}</dd>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-1 font-medium text-foreground">{value}</dd>
     </div>
   );
 }

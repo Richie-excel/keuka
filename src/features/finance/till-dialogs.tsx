@@ -150,7 +150,7 @@ function OpenTillBody({ warehouseId, onClose }: { warehouseId?: string; onClose:
       </div>
       <p className="text-xs text-muted-foreground">{t("till.carryOverHint")}</p>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           {error}
         </p>
       )}

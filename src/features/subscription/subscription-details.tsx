@@ -12,8 +12,8 @@ import { usePlanLabel } from "./use-plan-label";
 function Detail({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs text-cocoa-500">{label}</dt>
-      <dd className="mt-1 truncate text-sm font-medium text-cocoa-900">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="mt-1 truncate text-sm font-medium text-foreground">
         {value}
       </dd>
     </div>

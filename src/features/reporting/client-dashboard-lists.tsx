@@ -39,15 +39,15 @@ export function RecentPurchasesCard({
         return (
           <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
             <div className="min-w-0">
-              <p className="truncate font-medium text-cocoa-900">
+              <p className="truncate font-medium text-foreground">
                 {formatWeight(purchase.netWeight)} · {formatDate(purchase.purchaseDate)}
               </p>
-              <p className="truncate text-cocoa-500">
+              <p className="truncate text-muted-foreground">
                 {purchase.farmerId ?? purchase.buyerId ?? "—"}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="font-medium text-cocoa-900">
+              <span className="font-medium text-foreground">
                 {formatMoney(purchase.amount)}
               </span>
               {config && status && (
@@ -82,17 +82,17 @@ export function BuyerPrefinanceCard({
         return (
           <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
             <div className="min-w-0">
-              <p className="truncate font-medium text-cocoa-900">
+              <p className="truncate font-medium text-foreground">
                 {item.buyerName ?? item.buyerId}
               </p>
-              <p className="truncate text-cocoa-500">
+              <p className="truncate text-muted-foreground">
                 {t("dashboard.client.advanced", {
                   amount: formatMoney(item.amount),
                 })}
               </p>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-medium text-cocoa-900">
+              <p className="font-medium text-foreground">
                 {item.outstandingAdvance > 0
                   ? formatMoney(item.outstandingAdvance)
                   : "—"}
@@ -127,12 +127,12 @@ export function StockMovementsCard({
       renderItem={(item) => (
         <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
           <div className="min-w-0">
-            <p className="truncate font-medium text-cocoa-900">
+            <p className="truncate font-medium text-foreground">
               {t(`dashboard.client.movement.${item.type}`, item.type)}
             </p>
-            <p className="truncate text-cocoa-500">{formatDate(item.movedAt)}</p>
+            <p className="truncate text-muted-foreground">{formatDate(item.movedAt)}</p>
           </div>
-          <span className="shrink-0 font-medium text-cocoa-900">
+          <span className="shrink-0 font-medium text-foreground">
             {formatWeight(item.quantityKg)}
           </span>
         </div>

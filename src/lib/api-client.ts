@@ -63,13 +63,6 @@ export function onSessionExpired(listener: SessionExpiredListener): () => void {
 }
 
 function expireSession(): void {
-  // Only a session that EXISTED can expire.
-  //
-  // WHY the guard: `performRefresh` also reaches here when there is nothing to
-  // refresh, which happens on a cold start for a visitor who never signed in.
-  // Without this check that visitor would broadcast "your session expired" at
-  // the first authenticated request, and the app would react by ushering them
-  // to the login screen — or off a public page they were reading happily.
   const hadSession = authTokens.get() !== null;
 
   authTokens.clear();
@@ -94,7 +87,6 @@ async function performFetch(
 ): Promise<Response> {
   const headers = new Headers();
   headers.set("Accept", "application/json");
-  // The server writes emails (invitations…) in the language the user works in.
   if (i18n.language) headers.set("Accept-Language", i18n.language);
   if (options.body !== undefined)
     headers.set("Content-Type", "application/json");

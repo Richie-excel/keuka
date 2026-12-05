@@ -72,7 +72,7 @@ export function PaidNowSection({
           {t("purchases.paidNow.label")}
         </Label>
       </div>
-      <p className="mt-1 text-xs text-cocoa-500">
+      <p className="mt-1 text-xs text-muted-foreground">
         {t(enabled ? "purchases.paidNow.hint" : "purchases.paidNow.onCredit")}
       </p>
 
@@ -145,7 +145,7 @@ export function PaidNowSection({
           {isCash && (
             <p
               className={`flex items-start gap-2 rounded-md px-3 py-2 text-xs sm:col-span-2 ${
-                till ? "bg-pod-100 text-pod-700" : "bg-amber-100 text-amber-700"
+                till ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning"
               }`}
             >
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
